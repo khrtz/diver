@@ -53,10 +53,10 @@ export const zh: SiteCopy = {
     importArrowChip: '导入',
     importMockTitle: 'Diver — 全部',
     importMockMeta: [
-      { key: 'title', value: '夏日街景，黄昏' },
-      { key: 'author', value: '@artist_name' },
-      { key: 'source', value: 'pixiv · 连作 4 张' },
-      { key: 'added', value: '2026-05-03' },
+      { key: 'title', value: '浜松（东海道五十三次）' },
+      { key: 'author', value: '歌川广重' },
+      { key: 'source', value: 'artic.edu · 系列 6 张' },
+      { key: 'date', value: '约 1837–42 年' },
     ],
     importBullets: [
       '剪贴板监听 — 复制即自动导入',
@@ -71,7 +71,7 @@ export const zh: SiteCopy = {
     boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
     boardMockCards: ['候选 A', '候选 B', '候选 C', '候选 D'],
     boardMemoTitle: '制作备注',
-    boardMemoBody: '采用候选 B 的表情和候选 C 的色彩方向。下一步补充小物和背景。',
+    boardMemoBody: '采用候选 A 的浪形和候选 B 的天空颜色。接下来只补画前景的小船。',
     boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
     boardInspectorTitle: 'Inspector',
     boardInspectorRows: [
@@ -83,7 +83,7 @@ export const zh: SiteCopy = {
     dupHeading: 'pHash 重复检测',
     dupBody:
       '感知哈希自动将“几乎相同”的图片归为一组。可识别尺寸变化、JPEG 二次压缩、裁剪。每组保留一张，其余一键批量删除。',
-    dupGroup1: '▸ Group 1 — 4 张',
+    dupGroup1: '▸ Group 1 — 3 张',
     dupGroup2: '▸ Group 2 — 2 张',
     tagNum: '04 / Auto tagging',
     tagHeading: 'WD-Tagger 自动标签',
@@ -159,7 +159,7 @@ export const zh: SiteCopy = {
       { label: '许可证 (MIT)', href: LICENSE_URL },
     ],
     creditsHeading: 'Credits',
-    credits: '截图中的作品为芝加哥艺术博物馆的公有领域作品 (CC0)。',
+    credits: '本页及截图中的作品均为芝加哥艺术博物馆的公有领域作品 (CC0)。',
     copyright: '© 2026 khrtz · MIT License',
   },
 };

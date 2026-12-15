@@ -617,207 +617,17 @@ kbd {
   box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
 }
 
-/* -----------------------------------------------------------------
- * Scene library — pure CSS illustrations.
- * ----------------------------------------------------------------- */
-
-.scene { position: relative; overflow: hidden; }
-
-.scene-sunset {
-  background:
-    radial-gradient(circle at 50% 68%, #ffd06a 0 6%, #ffaa55 6% 9%, transparent 10%),
-    linear-gradient(180deg, #1a0612 0%, #5a1d28 35%, #c84a26 72%, #ffb878 100%);
-}
-.scene-sunset::before {
-  content: "";
-  position: absolute;
-  inset: 60% 0 0 0;
-  background: #06060c;
-  clip-path: polygon(0 100%, 0 38%, 14% 18%, 26% 56%, 40% 6%, 54% 50%, 68% 22%, 82% 64%, 100% 30%, 100% 100%);
+/* Real artwork inside the mocks (public domain prints, CC0). */
+.mock-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.scene-night {
-  background:
-    radial-gradient(circle at 78% 24%, #f0e8c8 0 7%, #c4b889 7% 9%, transparent 10%),
-    radial-gradient(1px 1px at 22% 32%, #fff, transparent),
-    radial-gradient(1px 1px at 38% 18%, #fff, transparent),
-    radial-gradient(1px 1px at 60% 42%, #fff, transparent),
-    radial-gradient(1px 1px at 14% 56%, #fff, transparent),
-    radial-gradient(1px 1px at 88% 60%, #fff, transparent),
-    linear-gradient(180deg, #0a0a26 0%, #1a1a4a 50%, #2a2a5a 100%);
-}
-.scene-night::before {
-  content: "";
-  position: absolute;
-  inset: 75% 0 0 0;
-  background: #050510;
-  clip-path: polygon(0 100%, 0 50%, 18% 30%, 32% 60%, 48% 18%, 62% 50%, 78% 24%, 100% 56%, 100% 100%);
-}
-
-.scene-portrait-warm {
-  background: radial-gradient(circle at 50% 50%, #ffb87a 0%, #c4683a 50%, #5a2818 100%);
-}
-.scene-portrait-warm::before {
-  content: "";
+.board-card .mock-img {
   position: absolute;
   inset: 0;
-  background: #1a0a18;
-  clip-path: polygon(
-    32% 100%, 32% 72%, 24% 60%, 22% 42%, 28% 26%, 38% 14%,
-    50% 10%, 62% 14%, 70% 26%, 74% 44%, 76% 60%, 78% 70%, 78% 100%
-  );
-}
-
-.scene-cyber {
-  background:
-    radial-gradient(circle at 30% 30%, #ff2864 0 1.5%, transparent 2%),
-    radial-gradient(circle at 70% 50%, #28d4ff 0 1.5%, transparent 2%),
-    radial-gradient(circle at 50% 20%, #ff6ad8 0 1%, transparent 1.5%),
-    radial-gradient(circle at 20% 70%, #ffd028 0 1%, transparent 1.5%),
-    linear-gradient(180deg, #0a0a1c 0%, #1a0a2c 60%, #2a0a3c 100%);
-}
-.scene-cyber::before {
-  content: "";
-  position: absolute;
-  inset: 50% 0 0 0;
-  background: #050510;
-  clip-path: polygon(
-    0 100%, 0 60%, 8% 60%, 8% 40%, 14% 40%, 14% 70%, 22% 70%, 22% 30%, 30% 30%, 30% 65%,
-    40% 65%, 40% 50%, 48% 50%, 48% 35%, 56% 35%, 56% 60%, 64% 60%, 64% 25%, 72% 25%, 72% 55%,
-    80% 55%, 80% 45%, 88% 45%, 88% 65%, 100% 65%, 100% 100%
-  );
-}
-
-.scene-ocean {
-  background:
-    radial-gradient(circle at 50% 56%, #ffd87a 0 5%, transparent 6%),
-    linear-gradient(180deg, #f0a878 0%, #d86848 28%, #a83838 48%, #2a4a6a 60%, #0a2a4a 100%);
-}
-.scene-ocean::before {
-  content: "";
-  position: absolute;
-  inset: 60% 0 0 0;
-  background: linear-gradient(180deg, rgba(10, 42, 74, 0.4), rgba(255, 216, 122, 0.6) 4%, transparent 8%, rgba(10, 42, 74, 0.7));
-}
-
-.scene-forest {
-  background:
-    linear-gradient(105deg, transparent 30%, rgba(255, 248, 200, 0.18) 40%, transparent 50%),
-    linear-gradient(180deg, #1a3a2a 0%, #0a2a1a 60%, #061a10 100%);
-}
-.scene-forest::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, transparent 8%, #050a06 8% 12%, transparent 12%),
-    linear-gradient(90deg, transparent 28%, #050a06 28% 31%, transparent 31%),
-    linear-gradient(90deg, transparent 48%, #050a06 48% 52%, transparent 52%),
-    linear-gradient(90deg, transparent 68%, #050a06 68% 71%, transparent 71%),
-    linear-gradient(90deg, transparent 86%, #050a06 86% 90%, transparent 90%);
-  opacity: 0.92;
-}
-
-.scene-mecha {
-  background: linear-gradient(135deg, #404a5a 0%, #1a2030 60%, #0a0e18 100%);
-}
-.scene-mecha::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #0a0e18;
-  clip-path: polygon(
-    35% 0%, 65% 0%, 78% 22%, 78% 38%, 70% 50%,
-    82% 60%, 82% 80%, 70% 100%, 30% 100%, 18% 80%, 18% 60%, 30% 50%,
-    22% 38%, 22% 22%
-  );
-}
-.scene-mecha::after {
-  content: "";
-  position: absolute;
-  top: 22%;
-  left: 30%;
-  right: 30%;
-  height: 4%;
-  background: linear-gradient(90deg, transparent, #ff2828, transparent);
-  border-radius: 2px;
-  z-index: 3;
-  filter: drop-shadow(0 0 4px #ff2828);
-}
-
-.scene-magic {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(184, 122, 255, 0.4) 0 28%, transparent 30%),
-    radial-gradient(circle at 50% 50%, transparent 35%, rgba(184, 122, 255, 0.2) 36% 38%, transparent 39%),
-    radial-gradient(circle at 50% 50%, transparent 44%, rgba(184, 122, 255, 0.15) 45% 47%, transparent 48%),
-    linear-gradient(135deg, #1a0a3a 0%, #2a0a4a 60%, #0a0518 100%);
-}
-.scene-magic::before {
-  content: "✦";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 30%;
-  color: #d8a8ff;
-  filter: drop-shadow(0 0 8px rgba(216, 168, 255, 0.7));
-}
-
-.scene-bloom {
-  background:
-    radial-gradient(circle at 30% 28%, #ffb8d8 0 4%, transparent 5%),
-    radial-gradient(circle at 65% 18%, #ffc8d8 0 3%, transparent 4%),
-    radial-gradient(circle at 78% 42%, #ffa8c8 0 3%, transparent 4%),
-    radial-gradient(circle at 18% 56%, #ffc0e0 0 3%, transparent 4%),
-    radial-gradient(circle at 50% 70%, #ffb8d8 0 3%, transparent 4%),
-    linear-gradient(180deg, #f8d8e8 0%, #d898b8 60%, #6a3858 100%);
-}
-.scene-bloom::before {
-  content: "";
-  position: absolute;
-  inset: 60% 0 0 0;
-  background: #1a0a18;
-  clip-path: polygon(0 100%, 0 80%, 18% 70%, 32% 84%, 48% 60%, 62% 78%, 78% 64%, 100% 76%, 100% 100%);
-}
-
-.scene-bluehr {
-  background:
-    radial-gradient(circle at 22% 18%, #fff8c8 0 3%, transparent 4%),
-    linear-gradient(180deg, #1a2848 0%, #2848a0 35%, #5a78c8 65%, #c8a878 100%);
-}
-.scene-bluehr::before {
-  content: "";
-  position: absolute;
-  inset: 70% 0 0 0;
-  background: #0a0a18;
-  clip-path: polygon(0 100%, 0 50%, 30% 50%, 30% 32%, 50% 32%, 50% 60%, 72% 60%, 72% 28%, 100% 28%, 100% 100%);
-}
-
-.scene-fog {
-  background: linear-gradient(180deg, #d8d8e0 0%, #a8b8c8 40%, #6878a0 100%);
-}
-.scene-fog::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent 40%, rgba(10, 14, 26, 0.4) 42%, transparent 50%),
-    linear-gradient(180deg, transparent 56%, rgba(10, 14, 26, 0.6) 58%, transparent 68%),
-    linear-gradient(180deg, transparent 76%, rgba(10, 14, 26, 0.85) 78%);
-}
-
-.scene-portrait-cool {
-  background: radial-gradient(circle at 60% 40%, #c8d8f0 0%, #5a78a8 50%, #1a2a4a 100%);
-}
-.scene-portrait-cool::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #0a0a1a;
-  clip-path: polygon(
-    28% 100%, 28% 76%, 18% 64%, 12% 50%, 14% 32%, 22% 18%, 36% 8%,
-    52% 8%, 64% 16%, 68% 30%, 70% 48%, 72% 64%, 74% 76%, 74% 100%
-  );
 }
 
 /* ---------------------------------------------------------------- Features */
@@ -1343,12 +1153,12 @@ kbd {
   min-height: 142px;
   border: 2px solid #fff;
   border-radius: 12px;
-  background:
-    radial-gradient(circle at 62% 35%, rgba(255,255,255,0.88) 0 5%, transparent 6%),
-    linear-gradient(145deg, #f6d6df 0%, #9b6b91 52%, #25223f 100%);
+  overflow: hidden;
+  background: #e9e2cf;
 }
 
 .board-card span {
+  z-index: 1;
   position: absolute;
   left: 12px;
   bottom: 12px;
@@ -1366,16 +1176,10 @@ kbd {
 
 .board-card--b {
   min-height: 150px;
-  background:
-    radial-gradient(circle at 30% 28%, #ffe8a8 0 8%, transparent 9%),
-    linear-gradient(145deg, #5545b8 0%, #202342 100%);
 }
 
 .board-card--c {
   min-height: 150px;
-  background:
-    radial-gradient(circle at 52% 30%, rgba(255,255,255,0.92) 0 5%, transparent 6%),
-    linear-gradient(145deg, #ffc0d8 0%, #714a88 55%, #12162e 100%);
 }
 
 .board-card.is-selected {
@@ -1385,10 +1189,6 @@ kbd {
 
 .board-card--d {
   min-height: 210px;
-  background:
-    radial-gradient(circle at 24% 30%, #ffe8a8 0 7%, transparent 8%),
-    radial-gradient(circle at 74% 32%, rgba(255,255,255,0.85) 0 5%, transparent 6%),
-    linear-gradient(145deg, #5cc8ff 0%, #5545b8 55%, #202342 100%);
 }
 
 .board-note {
@@ -1510,6 +1310,7 @@ kbd {
 
 .dup-mock__row .t {
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 6px;
   opacity: 0.4;
   filter: saturate(0.5);
@@ -1531,9 +1332,11 @@ kbd {
 }
 
 .tag-mock__img {
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
   border-radius: 8px;
   border: 1.5px solid var(--ink);
+  background: #efe6cf;
 }
 
 .tag-mock__tags {

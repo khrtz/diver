@@ -53,10 +53,10 @@ export const en: SiteCopy = {
     importArrowChip: 'Import',
     importMockTitle: 'Diver — All',
     importMockMeta: [
-      { key: 'title', value: 'Summer street, dusk' },
-      { key: 'author', value: '@artist_name' },
-      { key: 'source', value: 'pixiv · 4 of series' },
-      { key: 'added', value: '2026-05-03' },
+      { key: 'title', value: 'Hamamatsu, Fifty-three Stations of the Tokaido' },
+      { key: 'author', value: 'Utagawa Hiroshige' },
+      { key: 'source', value: 'artic.edu · 6 of series' },
+      { key: 'date', value: 'c. 1837/42' },
     ],
     importBullets: [
       'Clipboard watcher — copy to import',
@@ -71,7 +71,7 @@ export const en: SiteCopy = {
     boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
     boardMockCards: ['Option A', 'Option B', 'Option C', 'Option D'],
     boardMemoTitle: 'Design note',
-    boardMemoBody: 'Use the expression from option B and the color mood from option C. Add props and background next.',
+    boardMemoBody: 'Take the wave shape from A and the sky color from B. Next, add only the boats in front.',
     boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
     boardInspectorTitle: 'Inspector',
     boardInspectorRows: [
@@ -83,7 +83,7 @@ export const en: SiteCopy = {
     dupHeading: 'pHash duplicate detection',
     dupBody:
       'Perceptual hashing groups near-identical images automatically. Catches resizes, JPEG re-encodes, and crops. Keep one per group, delete the rest in one click.',
-    dupGroup1: '▸ Group 1 — 4 items',
+    dupGroup1: '▸ Group 1 — 3 items',
     dupGroup2: '▸ Group 2 — 2 items',
     tagNum: '04 / Auto tagging',
     tagHeading: 'WD-Tagger auto tags',
@@ -159,7 +159,7 @@ export const en: SiteCopy = {
       { label: 'License (MIT)', href: LICENSE_URL },
     ],
     creditsHeading: 'Credits',
-    credits: 'Artworks in the screenshots are public domain works from the Art Institute of Chicago (CC0).',
+    credits: 'Artworks on this page and in the screenshots are public domain works from the Art Institute of Chicago (CC0).',
     copyright: '© 2026 khrtz · MIT License',
   },
 };

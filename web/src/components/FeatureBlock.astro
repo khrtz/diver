@@ -1,5 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import ImportSection from './ImportSection.astro';
+import wave from '../assets/art/hokusai-great-wave.jpg';
+import waveB from '../assets/art/hokusai-great-wave-b.jpg';
+import waveC from '../assets/art/hokusai-great-wave-c.jpg';
+import shower from '../assets/art/hokusai-shower-below-summit.jpg';
+import whaling from '../assets/art/hokusai-whaling.jpg';
+import choshi from '../assets/art/hokusai-choshi.jpg';
+import akama from '../assets/art/kuniyoshi-akama.jpg';
+import akamaB from '../assets/art/kuniyoshi-akama-b.jpg';
+import ise from '../assets/art/harunobu-ise.jpg';
 import type { SiteCopy } from '../i18n/types';
 
 interface Props {
@@ -7,6 +17,11 @@ interface Props {
 }
 const { copy } = Astro.props;
 const f = copy.features;
+// All artwork below: public domain prints from the Art Institute of Chicago (CC0).
+const boardArt = [wave, shower, whaling, choshi];
+// Real WD-Tagger v3 output for Harunobu's "Ise" (threshold 0.35, 17 tags).
+const iseTags = ['1girl', 'japanese_clothes', 'kimono', 'solo', 'black_hair', 'sash', 'pink_kimono'];
+const iseTagTotal = 17;
 ---
 <section id="features" class="features">
   <div class="wrap">
@@ -36,10 +51,10 @@ const f = copy.features;
             <div class="board-mock__canvas">
               <div class="board-workspace">
                 <div class="board-refs">
-                  <div class="board-card board-card--a"><span>{f.boardMockCards[0]}</span></div>
-                  <div class="board-card board-card--b"><span>{f.boardMockCards[1]}</span></div>
-                  <div class="board-card board-card--c is-selected"><span>{f.boardMockCards[2]}</span></div>
-                  <div class="board-card board-card--d"><span>{f.boardMockCards[3]}</span></div>
+                  <div class="board-card board-card--a"><Image class="mock-img" src={boardArt[0]} alt="" widths={[240, 480]} sizes="240px" loading="lazy" /><span>{f.boardMockCards[0]}</span></div>
+                  <div class="board-card board-card--b"><Image class="mock-img" src={boardArt[1]} alt="" widths={[240, 480]} sizes="240px" loading="lazy" /><span>{f.boardMockCards[1]}</span></div>
+                  <div class="board-card board-card--c is-selected"><Image class="mock-img" src={boardArt[2]} alt="" widths={[240, 480]} sizes="240px" loading="lazy" /><span>{f.boardMockCards[2]}</span></div>
+                  <div class="board-card board-card--d"><Image class="mock-img" src={boardArt[3]} alt="" widths={[240, 480]} sizes="240px" loading="lazy" /><span>{f.boardMockCards[3]}</span></div>
                 </div>
                 <div class="board-note">
                   <strong>{f.boardMemoTitle}</strong>
@@ -78,15 +93,15 @@ const f = copy.features;
         <div class="dup-mock">
           <p class="dup-mock__label mono">{f.dupGroup1}</p>
           <div class="dup-mock__row">
-            <div class="t is-keep" style="background: linear-gradient(135deg, #6a3a8a, #1f1028)"></div>
-            <div class="t" style="background: linear-gradient(135deg, #5d3478, #1a0d22)"></div>
-            <div class="t" style="background: linear-gradient(135deg, #6a3a8a, #1f1028)"></div>
-            <div class="t" style="background: linear-gradient(135deg, #5a3270, #18091e)"></div>
+            {[wave, waveB, waveC].map((src, i) => (
+              <div class:list={['t', { 'is-keep': i === 0 }]}><Image class="mock-img" src={src} alt="" widths={[160, 320]} sizes="120px" loading="lazy" /></div>
+            ))}
           </div>
           <p class="dup-mock__label mono">{f.dupGroup2}</p>
           <div class="dup-mock__row">
-            <div class="t is-keep" style="background: linear-gradient(135deg, #2a5a6a, #0e2028)"></div>
-            <div class="t" style="background: linear-gradient(135deg, #285562, #0c1c24)"></div>
+            {[akama, akamaB].map((src, i) => (
+              <div class:list={['t', { 'is-keep': i === 0 }]}><Image class="mock-img" src={src} alt="" widths={[160, 320]} sizes="120px" loading="lazy" /></div>
+            ))}
           </div>
         </div>
       </div>
@@ -100,16 +115,10 @@ const f = copy.features;
       </div>
       <div class="feature__visual">
         <div class="tag-mock">
-          <div class="tag-mock__img" style="background: linear-gradient(135deg, #6a4a3a, #2a1f15)"></div>
+          <div class="tag-mock__img"><Image class="mock-img" src={ise} alt="" widths={[200, 400]} sizes="130px" loading="lazy" /></div>
           <div class="tag-mock__tags">
-            <span class="tag mono">1girl</span>
-            <span class="tag mono">long_hair</span>
-            <span class="tag mono">school_uniform</span>
-            <span class="tag mono">sunset</span>
-            <span class="tag mono">looking_back</span>
-            <span class="tag mono">cinematic</span>
-            <span class="tag mono">backlight</span>
-            <span class="tag tag--mute mono">+ 33</span>
+            {iseTags.map((t) => <span class="tag mono">{t}</span>)}
+            <span class="tag tag--mute mono">+ {iseTagTotal - iseTags.length}</span>
           </div>
         </div>
       </div>

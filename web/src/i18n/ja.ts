@@ -53,10 +53,10 @@ export const ja: SiteCopy = {
     importArrowChip: '取り込み',
     importMockTitle: 'Diver — すべて',
     importMockMeta: [
-      { key: 'title', value: '夏の街、夕方' },
-      { key: 'author', value: '@artist_name' },
-      { key: 'source', value: 'pixiv · 連作 4 枚' },
-      { key: 'added', value: '2026-05-03' },
+      { key: 'title', value: '浜松（東海道五拾三次之内）' },
+      { key: 'author', value: '歌川広重' },
+      { key: 'source', value: 'artic.edu · 揃物 6 枚' },
+      { key: 'date', value: '1837–42 年頃' },
     ],
     importBullets: [
       'クリップボード監視 — コピーで自動取り込み',
@@ -71,7 +71,7 @@ export const ja: SiteCopy = {
     boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
     boardMockCards: ['候補 A', '候補 B', '候補 C', '候補 D'],
     boardMemoTitle: '制作メモ',
-    boardMemoBody: '候補 B の表情と、候補 C の色味を採用。次は小物と背景だけ追加する。',
+    boardMemoBody: '候補 A の波の形と、候補 B の空の色を採用。次は手前の舟だけ描き足す。',
     boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
     boardInspectorTitle: 'Inspector',
     boardInspectorRows: [
@@ -83,7 +83,7 @@ export const ja: SiteCopy = {
     dupHeading: 'pHash 重複検出',
     dupBody:
       '知覚ハッシュで「ほぼ同じ画像」を自動グルーピング。リサイズ違い、JPEG 再エンコ、トリミングを検出。グループ単位で 1 件残して他を一括削除。',
-    dupGroup1: '▸ Group 1 — 4 件',
+    dupGroup1: '▸ Group 1 — 3 件',
     dupGroup2: '▸ Group 2 — 2 件',
     tagNum: '04 / Auto tagging',
     tagHeading: 'WD-Tagger 自動タグ',
@@ -159,7 +159,7 @@ export const ja: SiteCopy = {
       { label: 'ライセンス (MIT)', href: LICENSE_URL },
     ],
     creditsHeading: 'Credits',
-    credits: '画面写真の作品はシカゴ美術館のパブリックドメイン作品 (CC0)。',
+    credits: 'ページ内の作品画像と画面写真の作品は、シカゴ美術館のパブリックドメイン作品 (CC0)。',
     copyright: '© 2026 khrtz · MIT License',
   },
 };

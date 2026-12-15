@@ -53,10 +53,10 @@ export const ko: SiteCopy = {
     importArrowChip: '가져오기',
     importMockTitle: 'Diver — 전체',
     importMockMeta: [
-      { key: 'title', value: '여름 거리, 해질녘' },
-      { key: 'author', value: '@artist_name' },
-      { key: 'source', value: 'pixiv · 연작 4장' },
-      { key: 'added', value: '2026-05-03' },
+      { key: 'title', value: '하마마쓰 (도카이도 53역참)' },
+      { key: 'author', value: '우타가와 히로시게' },
+      { key: 'source', value: 'artic.edu · 연작 6장' },
+      { key: 'date', value: '1837–42년경' },
     ],
     importBullets: [
       '클립보드 감시 — 복사하면 자동 가져오기',
@@ -71,7 +71,7 @@ export const ko: SiteCopy = {
     boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
     boardMockCards: ['후보 A', '후보 B', '후보 C', '후보 D'],
     boardMemoTitle: '제작 메모',
-    boardMemoBody: '후보 B의 표정과 후보 C의 색감을 사용. 다음에는 소품과 배경만 추가합니다.',
+    boardMemoBody: '후보 A의 파도 모양과 후보 B의 하늘 색을 채택. 다음은 앞쪽 배만 그려 넣기.',
     boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
     boardInspectorTitle: 'Inspector',
     boardInspectorRows: [
@@ -83,7 +83,7 @@ export const ko: SiteCopy = {
     dupHeading: 'pHash 중복 검출',
     dupBody:
       '지각 해시로 “거의 같은 이미지”를 자동 그룹화. 리사이즈, JPEG 재인코딩, 크롭까지 잡아냅니다. 그룹마다 한 장만 남기고 나머지를 한 번에 삭제.',
-    dupGroup1: '▸ Group 1 — 4장',
+    dupGroup1: '▸ Group 1 — 3장',
     dupGroup2: '▸ Group 2 — 2장',
     tagNum: '04 / Auto tagging',
     tagHeading: 'WD-Tagger 자동 태그',
@@ -159,7 +159,7 @@ export const ko: SiteCopy = {
       { label: '라이선스 (MIT)', href: LICENSE_URL },
     ],
     creditsHeading: 'Credits',
-    credits: '스크린샷의 작품은 시카고 미술관의 퍼블릭 도메인 작품 (CC0)입니다.',
+    credits: '이 페이지와 스크린샷의 작품은 시카고 미술관의 퍼블릭 도메인 작품 (CC0)입니다.',
     copyright: '© 2026 khrtz · MIT License',
   },
 };

@@ -1,11 +1,21 @@
 ---
+import { Image } from 'astro:assets';
 import type { SiteCopy } from '../i18n/types';
+import hamamatsu from '../assets/art/tokaido-hamamatsu.jpg';
+import mitsuke from '../assets/art/tokaido-mitsuke.jpg';
+import arai from '../assets/art/tokaido-arai.jpg';
+import maisaka from '../assets/art/tokaido-maisaka.jpg';
+import chiryu from '../assets/art/tokaido-chiryu.jpg';
+import kanbara from '../assets/art/tokaido-kanbara.jpg';
 
 interface Props {
   copy: SiteCopy;
 }
 const { copy } = Astro.props;
 const f = copy.features;
+// Six prints from one series: Hiroshige, Fifty-three Stations of the Tokaido
+// (Gyosho edition, c. 1837/42). Art Institute of Chicago, CC0.
+const series = [hamamatsu, mitsuke, arai, maisaka, chiryu, kanbara];
 ---
 <div class="feature-main">
   <div class="feature-main__intro">
@@ -74,12 +84,11 @@ const f = copy.features;
           <span class="mono">{f.importMockTitle}</span>
         </div>
         <div class="result-mock__grid">
-          <div class="tile scene scene-portrait-warm"></div>
-          <div class="tile scene scene-night"></div>
-          <div class="tile scene scene-bloom"></div>
-          <div class="tile scene scene-cyber"></div>
-          <div class="tile scene scene-ocean"></div>
-          <div class="tile scene scene-portrait-cool"></div>
+          {series.map((src) => (
+            <div class="tile">
+              <Image class="mock-img" src={src} alt="" widths={[160, 320]} sizes="160px" loading="lazy" />
+            </div>
+          ))}
         </div>
         <div class="result-mock__meta">
           {f.importMockMeta.map((m) => (
