@@ -119,11 +119,8 @@ pub fn ingest_bytes(
             height = Some(h as i64);
         }
         let trel = format!("thumbs/{}.webp", &hash[..16]);
-        let tabs = root.join(&trel);
-        if let Some(parent) = tabs.parent() {
-            std::fs::create_dir_all(parent).ok();
-        }
-        if thumb::generate_thumbnail(&abs_file, &tabs).is_ok() {
+        let local = thumb::local_thumb_path(&state.config_dir, library_id, &hash);
+        if thumb::generate_both(&abs_file, &local, &root.join(&trel)).is_ok() {
             thumb_rel = Some(trel);
         }
     }
@@ -216,11 +213,8 @@ pub fn ingest_in_place(
             height = Some(h as i64);
         }
         let trel = format!(".imagebox/thumbs/{}.webp", &hash[..16]);
-        let tabs = root.join(&trel);
-        if let Some(parent) = tabs.parent() {
-            std::fs::create_dir_all(parent).ok();
-        }
-        if thumb::generate_thumbnail(abs_path, &tabs).is_ok() {
+        let local = thumb::local_thumb_path(&state.config_dir, library_id, &hash);
+        if thumb::generate_both(abs_path, &local, &root.join(&trel)).is_ok() {
             thumb_rel = Some(trel);
         }
     }
@@ -301,15 +295,56 @@ pub fn resolve_item_abs(state: &AppState, item_id: i64, kind: &str) -> Result<Pa
         .or_else(|| state.active_library_id().ok())
         .ok_or_else(|| anyhow!("item has no library and no active library set"))?;
     let root = state.library_root(lib_id)?;
-    let rel = match kind {
-        "thumb" => item.thumb_path.as_deref().unwrap_or(&item.file_path),
-        _ => &item.file_path,
-    };
-    let p = root.join(rel);
-    if !p.starts_with(&root) {
+    let file = root.join(&item.file_path);
+    if !file.starts_with(&root) {
         return Err(anyhow!("path escape"));
     }
-    Ok(p)
+    let thumb_rel = match (kind, item.thumb_path.as_deref()) {
+        ("thumb", Some(rel)) => rel,
+        _ => return Ok(file),
+    };
+    let library_copy = root.join(thumb_rel);
+    if !library_copy.starts_with(&root) {
+        return Err(anyhow!("path escape"));
+    }
+    let local = thumb::local_thumb_path(&state.config_dir, lib_id, &item.hash);
+    let original = (item.kind == "image" || item.kind == "gif").then_some(file.as_path());
+    match thumb::ensure_local(&local, Some(&library_copy), original) {
+        Ok(()) => Ok(local),
+        Err(_) => Ok(library_copy),
+    }
+}
+
+/// Fills the local thumbnail cache for every item of every library that does
+/// not have one yet. Runs once in the background at startup so the first
+/// scroll after switching to the cache does not wait on the cloud drive.
+pub fn warm_thumb_cache(state: &AppState) -> Result<(usize, usize)> {
+    let libs: Vec<(i64, PathBuf)> = state
+        .libraries
+        .read()
+        .iter()
+        .map(|l| (l.id, PathBuf::from(&l.root_path)))
+        .collect();
+    let mut filled = 0;
+    let mut failed = 0;
+    for (lib_id, root) in libs {
+        let rows = db::thumb_rows_for_library(&state.pool, lib_id)?;
+        for (hash, thumb_rel) in rows {
+            let local = thumb::local_thumb_path(&state.config_dir, lib_id, &hash);
+            if local.is_file() {
+                continue;
+            }
+            let library_copy = root.join(&thumb_rel);
+            if !library_copy.starts_with(&root) {
+                continue;
+            }
+            match thumb::ensure_local(&local, Some(&library_copy), None) {
+                Ok(()) => filled += 1,
+                Err(_) => failed += 1,
+            }
+        }
+    }
+    Ok((filled, failed))
 }
 
 pub fn resolve_in_active(state: &AppState, rel: &str) -> Result<PathBuf> {

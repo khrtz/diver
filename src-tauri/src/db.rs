@@ -1605,6 +1605,20 @@ pub fn update_item_thumb(
     Ok(())
 }
 
+/// (hash, thumb_path) of every live item in a library that has a thumbnail.
+pub fn thumb_rows_for_library(pool: &DbPool, library_id: i64) -> Result<Vec<(String, String)>> {
+    let conn = pool.get()?;
+    let mut stmt = conn.prepare(
+        "SELECT hash, thumb_path FROM items
+         WHERE library_id = ?1 AND thumb_path IS NOT NULL AND deleted_at IS NULL
+         ORDER BY added_at DESC",
+    )?;
+    let rows = stmt
+        .query_map(params![library_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<Vec<(String, String)>>>()?;
+    Ok(rows)
+}
+
 // ---- pHash ----
 
 pub fn set_item_phash(pool: &DbPool, id: i64, phash: i64) -> Result<()> {

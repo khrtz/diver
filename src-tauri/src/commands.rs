@@ -11,6 +11,7 @@ use crate::models::{
     Board, BoardItem, Collection, Folder, Item, ItemQuery, Library, SourceFacet, Tag,
 };
 use crate::phash;
+use crate::thumb;
 use crate::reporter::Reporter;
 use crate::state::AppState;
 use crate::url_import;
@@ -630,6 +631,9 @@ fn purge_one(state: &AppState, id: i64) -> Result<(), String> {
             eprintln!("purge: failed to remove thumb {:?}: {}", p, e);
         }
     }
+    if let Some(lid) = item.library_id {
+        std::fs::remove_file(thumb::local_thumb_path(&state.config_dir, lid, &item.hash)).ok();
+    }
     Ok(())
 }
 
@@ -825,13 +829,18 @@ pub async fn import_url(
         .collect())
 }
 
+// Async + spawn_blocking: filling the thumbnail cache can read from a cloud
+// drive, which must not hold up the main thread.
 #[tauri::command]
-pub fn resolve_item_asset(
-    state: State<AppStateArc>,
+pub async fn resolve_item_asset(
+    state: State<'_, AppStateArc>,
     item_id: i64,
     kind: String,
 ) -> Result<String, String> {
-    import::resolve_item_abs(&state, item_id, &kind)
+    let s = state.inner().clone();
+    tokio::task::spawn_blocking(move || import::resolve_item_abs(&s, item_id, &kind))
+        .await
+        .map_err(err)?
         .map(|p| p.to_string_lossy().into_owned())
         .map_err(err)
 }
@@ -871,11 +880,8 @@ pub fn save_video_thumb(
         .ok_or_else(|| "no library".to_string())?;
     let root = state.library_root(lib_id).map_err(err)?;
     let trel = format!("thumbs/{}.webp", &item.hash[..16]);
-    let tabs = root.join(&trel);
-    if let Some(parent) = tabs.parent() {
-        std::fs::create_dir_all(parent).map_err(err)?;
-    }
-    std::fs::write(&tabs, &bytes).map_err(err)?;
+    let local = thumb::local_thumb_path(&state.config_dir, lib_id, &item.hash);
+    thumb::store_both(&local, &root.join(&trel), &bytes).map_err(err)?;
     db::update_item_thumb(&state.pool, item_id, Some(&trel), width, height).map_err(err)?;
     Ok(trel)
 }

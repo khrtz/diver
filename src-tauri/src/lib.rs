@@ -29,6 +29,21 @@ pub fn run() {
                 .expect("app_config_dir");
             let state = state::AppState::new(config_dir).expect("AppState::new");
             ml::upgrade_runtime_if_needed(state.config_dir.clone(), state.http.clone());
+            {
+                let s = state.clone();
+                std::thread::spawn(move || {
+                    let t = std::time::Instant::now();
+                    match import::warm_thumb_cache(&s) {
+                        Ok((filled, failed)) => eprintln!(
+                            "thumb cache: filled {} failed {} in {:.1}s",
+                            filled,
+                            failed,
+                            t.elapsed().as_secs_f32()
+                        ),
+                        Err(e) => eprintln!("thumb cache: {}", e),
+                    }
+                });
+            }
             app.manage(state);
             Ok(())
         })

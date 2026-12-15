@@ -115,7 +115,7 @@ function RowImpl({
   const { t } = useTranslation();
   const { thumbSrc, fileSrc, visible, ref, isVideo } = useTileMedia(item, onThumbReady);
 
-  const hasMedia = visible && ((isVideo && fileSrc) || (!isVideo && thumbSrc));
+  const hasMedia = visible && !!(fileSrc || thumbSrc);
 
   return (
     <div
@@ -152,7 +152,7 @@ function RowImpl({
             className="pointer-events-none size-full object-cover"
           />
         )}
-        {visible && !isVideo && thumbSrc && (
+        {visible && thumbSrc && !fileSrc && (
           <img
             src={thumbSrc}
             alt=""
@@ -299,7 +299,7 @@ function MiniCell({
           className="size-full object-cover"
         />
       )}
-      {visible && !isVideo && thumbSrc && (
+      {visible && thumbSrc && !fileSrc && (
         <img src={thumbSrc} alt="" className="size-full object-cover" loading="lazy" decoding="async" />
       )}
       {overlay > 0 && (

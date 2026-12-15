@@ -184,7 +184,7 @@ function TileImpl({
     wasAnchor.current = isAnchor;
   }, [isAnchor, ref]);
 
-  const hasMedia = visible && ((isVideo && fileSrc) || (!isVideo && thumbSrc));
+  const hasMedia = visible && !!(fileSrc || thumbSrc);
   const aiTagged = item.aiTags.length > 0;
 
   return (
@@ -229,7 +229,7 @@ function TileImpl({
           className="pointer-events-none size-full object-cover"
         />
       )}
-      {visible && !isVideo && thumbSrc && (
+      {visible && thumbSrc && !fileSrc && (
         <img
           src={thumbSrc}
           alt=""

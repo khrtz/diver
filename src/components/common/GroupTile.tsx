@@ -188,7 +188,7 @@ function SubCell({
           className="pointer-events-none size-full object-cover"
         />
       )}
-      {visible && !isVideo && thumbSrc && (
+      {visible && thumbSrc && !fileSrc && (
         <img
           src={thumbSrc}
           alt=""
