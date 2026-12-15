@@ -116,7 +116,8 @@ Models are downloaded on demand from their original sources and are not part of 
 | [SmilingWolf/wd-vit-tagger-v3](https://huggingface.co/SmilingWolf/wd-vit-tagger-v3) | Auto tagging | Apache-2.0 |
 | [Xenova/clip-vit-base-patch32](https://huggingface.co/Xenova/clip-vit-base-patch32) | Image embeddings for search | MIT |
 | [sentence-transformers/clip-ViT-B-32-multilingual-v1](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1) | Text embeddings for search | Apache-2.0 |
-| [ONNX Runtime 1.22](https://github.com/microsoft/onnxruntime) | Running the models | MIT |
+| [ONNX Runtime 1.31.1](https://github.com/microsoft/onnxruntime) | Running the models | MIT |
+| [clip-multilingual-ort](https://github.com/khrtz/clip-multilingual-ort) | Inference, preprocessing and pHash | MIT |
 
 ## Project layout
 

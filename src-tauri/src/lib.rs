@@ -28,6 +28,7 @@ pub fn run() {
                 .app_config_dir()
                 .expect("app_config_dir");
             let state = state::AppState::new(config_dir).expect("AppState::new");
+            ml::upgrade_runtime_if_needed(state.config_dir.clone(), state.http.clone());
             app.manage(state);
             Ok(())
         })

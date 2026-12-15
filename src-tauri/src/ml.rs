@@ -1,40 +1,39 @@
-use anyhow::{anyhow, Context, Result};
-use image::{imageops::FilterType, DynamicImage, ImageBuffer, Rgb};
-use ndarray::Array;
-use ort::session::{Session, SessionInputValue, SessionOutputs};
-use ort::value::{Tensor, Value};
+//! WD-Tagger v3 and the ONNX Runtime it runs on.
+//!
+//! Inference and preprocessing come from `clip_multilingual_ort::tagger`.
+//! Diver keeps its own async downloads so the UI can show progress, and its
+//! own file layout under `config_dir`, so existing installs keep their models.
+
+use anyhow::{anyhow, Result};
+use clip_multilingual_ort::tagger::{Tagger, TaggerPaths};
+use image::DynamicImage;
 use std::path::{Path, PathBuf};
 
-const MODEL_INPUT_SIZE: u32 = 448;
-
-const MODEL_URL: &str =
-    "https://huggingface.co/SmilingWolf/wd-vit-tagger-v3/resolve/main/model.onnx";
-const TAGS_URL: &str =
-    "https://huggingface.co/SmilingWolf/wd-vit-tagger-v3/resolve/main/selected_tags.csv";
 const MODEL_NAME: &str = "wd-vit-tagger-v3";
 
-// Bundled-style ONNX Runtime download for Windows x64.
-// Must match the version expected by the `ort` crate (rc.10 -> 1.22.x).
-#[cfg(target_os = "windows")]
-const ORT_RUNTIME_VERSION: &str = "1.22.0";
-#[cfg(target_os = "windows")]
-const ORT_RUNTIME_URL: &str =
-    "https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-win-x64-1.22.0.zip";
+/// `SmilingWolf/wd-vit-tagger-v3` revision pinned by clip-multilingual-ort.
+const TAGGER_REVISION: &str = "7f6b584d0bd3f55c4531f14ba3d4761b2bccdc0f";
+
+/// ONNX Runtime release that the `ort` version used by clip-multilingual-ort
+/// (2.0.0-rc.15) is built against. Older DLLs are not ABI compatible.
+pub const ORT_RUNTIME_VERSION: &str = "1.31.1";
 #[cfg(target_os = "windows")]
 const ORT_DLL_NAME: &str = "onnxruntime.dll";
+#[cfg(not(target_os = "windows"))]
+const ORT_DLL_NAME: &str = "libonnxruntime.so";
 
-const GENERAL_THRESHOLD: f32 = 0.35;
-const CHARACTER_THRESHOLD: f32 = 0.85;
+fn model_url(file: &str) -> String {
+    format!("https://huggingface.co/SmilingWolf/wd-vit-tagger-v3/resolve/{TAGGER_REVISION}/{file}")
+}
 
-#[derive(Debug, Clone)]
-pub struct TagDef {
-    pub name: String,
-    pub category: u32,
+#[cfg(target_os = "windows")]
+fn ort_runtime_url() -> String {
+    let v = ORT_RUNTIME_VERSION;
+    format!("https://github.com/microsoft/onnxruntime/releases/download/v{v}/onnxruntime-win-x64-{v}.zip")
 }
 
 pub struct TaggerSession {
-    session: Session,
-    tags: Vec<TagDef>,
+    tagger: Tagger,
     pub model_name: String,
 }
 
@@ -51,25 +50,16 @@ pub fn model_dir(config_dir: &Path) -> PathBuf {
     config_dir.join("models").join(MODEL_NAME)
 }
 
-pub fn runtime_dir(config_dir: &Path) -> PathBuf {
-    #[cfg(target_os = "windows")]
-    {
-        config_dir.join("runtime").join(ORT_RUNTIME_VERSION)
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        config_dir.join("runtime")
-    }
+fn runtime_root(config_dir: &Path) -> PathBuf {
+    config_dir.join("runtime")
 }
 
-#[cfg(target_os = "windows")]
+pub fn runtime_dir(config_dir: &Path) -> PathBuf {
+    runtime_root(config_dir).join(ORT_RUNTIME_VERSION)
+}
+
 pub fn runtime_dll_path(config_dir: &Path) -> PathBuf {
     runtime_dir(config_dir).join(ORT_DLL_NAME)
-}
-
-#[cfg(not(target_os = "windows"))]
-pub fn runtime_dll_path(config_dir: &Path) -> PathBuf {
-    runtime_dir(config_dir).join("onnxruntime.dll")
 }
 
 pub fn is_model_installed(config_dir: &Path) -> bool {
@@ -77,8 +67,11 @@ pub fn is_model_installed(config_dir: &Path) -> bool {
     dir.join("model.onnx").exists() && dir.join("selected_tags.csv").exists()
 }
 
+/// True when the ONNX Runtime DLL for [`ORT_RUNTIME_VERSION`] is present and,
+/// on Windows, its file version says so.
 pub fn is_runtime_installed(config_dir: &Path) -> bool {
-    runtime_dll_path(config_dir).exists()
+    let dll = runtime_dll_path(config_dir);
+    dll.exists() && dll_version_matches(&dll)
 }
 
 pub fn status(config_dir: &Path, loaded: bool) -> AiTaggerStatus {
@@ -92,7 +85,6 @@ pub fn status(config_dir: &Path, loaded: bool) -> AiTaggerStatus {
 }
 
 /// Download the WD-Tagger v3 ONNX model and tags CSV into the per-app model dir.
-/// Caller passes a progress callback that receives (downloaded_bytes, total_bytes).
 pub async fn download_model(
     http: &reqwest::Client,
     config_dir: &Path,
@@ -100,10 +92,17 @@ pub async fn download_model(
 ) -> Result<()> {
     let dir = model_dir(config_dir);
     std::fs::create_dir_all(&dir)?;
-    download_to(http, MODEL_URL, &dir.join("model.onnx"), "model.onnx", &mut on_progress).await?;
     download_to(
         http,
-        TAGS_URL,
+        &model_url("model.onnx"),
+        &dir.join("model.onnx"),
+        "model.onnx",
+        &mut on_progress,
+    )
+    .await?;
+    download_to(
+        http,
+        &model_url("selected_tags.csv"),
         &dir.join("selected_tags.csv"),
         "selected_tags.csv",
         &mut on_progress,
@@ -113,7 +112,8 @@ pub async fn download_model(
     Ok(())
 }
 
-/// Download and extract the official ONNX Runtime onnxruntime.dll into `runtime/`.
+/// Download and extract the official ONNX Runtime onnxruntime.dll into
+/// `runtime/<version>/`, and remove runtimes of other versions.
 #[cfg(target_os = "windows")]
 pub async fn download_runtime(
     http: &reqwest::Client,
@@ -121,13 +121,16 @@ pub async fn download_runtime(
     on_progress: &mut impl FnMut(&str, u64, Option<u64>),
 ) -> Result<()> {
     let dest = runtime_dll_path(config_dir);
-    if dest.exists() {
-        on_progress("onnxruntime.dll", 1, Some(1));
+    if is_runtime_installed(config_dir) {
+        on_progress(ORT_DLL_NAME, 1, Some(1));
+        remove_other_runtimes(config_dir);
         return Ok(());
     }
+    let _ = std::fs::remove_file(&dest);
     std::fs::create_dir_all(runtime_dir(config_dir))?;
     let zip_path = runtime_dir(config_dir).join("ort.zip");
-    download_to(http, ORT_RUNTIME_URL, &zip_path, "onnxruntime.zip", on_progress).await?;
+    let _ = std::fs::remove_file(&zip_path);
+    download_to(http, &ort_runtime_url(), &zip_path, "onnxruntime.zip", on_progress).await?;
 
     on_progress("onnxruntime.zip 展開中", 0, None);
     let f = std::fs::File::open(&zip_path)?;
@@ -136,17 +139,27 @@ pub async fn download_runtime(
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i)?;
         let name = entry.name().to_string();
-        if name.ends_with(&format!("/lib/{}", ORT_DLL_NAME)) || name.ends_with(ORT_DLL_NAME) {
+        if name.ends_with(&format!("/lib/{}", ORT_DLL_NAME)) {
             let mut out = std::fs::File::create(&dest)?;
             std::io::copy(&mut entry, &mut out)?;
             found = true;
             break;
         }
     }
+    drop(zip);
     let _ = std::fs::remove_file(&zip_path);
     if !found {
-        return Err(anyhow!("onnxruntime.dll not found in archive"));
+        return Err(anyhow!("{} not found in archive", ORT_DLL_NAME));
     }
+    if !dll_version_matches(&dest) {
+        let _ = std::fs::remove_file(&dest);
+        return Err(anyhow!(
+            "downloaded {} is not version {}",
+            ORT_DLL_NAME,
+            ORT_RUNTIME_VERSION
+        ));
+    }
+    remove_other_runtimes(config_dir);
     on_progress(
         &format!("ONNX Runtime v{} 展開完了", ORT_RUNTIME_VERSION),
         1,
@@ -164,7 +177,103 @@ pub async fn download_runtime(
     Ok(())
 }
 
-async fn download_to(
+/// Removes `runtime/<other version>/` left by earlier Diver versions.
+#[cfg(target_os = "windows")]
+fn remove_other_runtimes(config_dir: &Path) {
+    let Ok(entries) = std::fs::read_dir(runtime_root(config_dir)) else {
+        return;
+    };
+    for e in entries.flatten() {
+        if e.file_name() != ORT_RUNTIME_VERSION && e.path().is_dir() {
+            match std::fs::remove_dir_all(e.path()) {
+                Ok(()) => eprintln!("[ml] removed old ONNX Runtime {:?}", e.path()),
+                Err(err) => eprintln!("[ml] could not remove {:?}: {}", e.path(), err),
+            }
+        }
+    }
+}
+
+/// Startup check. Installs from Diver 0.1.0 have ONNX Runtime 1.22.0, which
+/// the current `ort` cannot load. If a model is installed but the matching
+/// runtime is not, fetch it in the background.
+pub fn upgrade_runtime_if_needed(config_dir: PathBuf, http: reqwest::Client) {
+    let any_model = is_model_installed(&config_dir) || crate::clip::is_installed(&config_dir);
+    if !any_model || is_runtime_installed(&config_dir) {
+        return;
+    }
+    tauri::async_runtime::spawn(async move {
+        eprintln!("[ml] ONNX Runtime {} missing; downloading", ORT_RUNTIME_VERSION);
+        let mut quiet = |_: &str, _: u64, _: Option<u64>| {};
+        match download_runtime(&http, &config_dir, &mut quiet).await {
+            Ok(()) => eprintln!("[ml] ONNX Runtime {} ready", ORT_RUNTIME_VERSION),
+            Err(e) => eprintln!("[ml] ONNX Runtime download failed: {}", e),
+        }
+    });
+}
+
+/// Loads ONNX Runtime from `runtime/<version>/` once per process. Must run
+/// before any model is loaded.
+pub fn ensure_runtime(config_dir: &Path) -> Result<()> {
+    let dll = runtime_dll_path(config_dir);
+    if !is_runtime_installed(config_dir) {
+        return Err(anyhow!(
+            "ONNX Runtime {} not found at {:?}. Click 'モデルをダウンロード' to install it.",
+            ORT_RUNTIME_VERSION,
+            dll
+        ));
+    }
+    clip_multilingual_ort::runtime::init_from(&dll).map_err(|e| anyhow!("{}", e))
+}
+
+#[cfg(target_os = "windows")]
+fn dll_version_matches(path: &Path) -> bool {
+    matches!(
+        dll_file_version(path),
+        Some((major, minor, patch)) if format!("{major}.{minor}.{patch}") == ORT_RUNTIME_VERSION
+    )
+}
+
+#[cfg(not(target_os = "windows"))]
+fn dll_version_matches(_path: &Path) -> bool {
+    true
+}
+
+/// Reads (major, minor, build) from a DLL's version resource.
+#[cfg(target_os = "windows")]
+fn dll_file_version(path: &Path) -> Option<(u16, u16, u16)> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows::core::{w, PCWSTR};
+    use windows::Win32::Storage::FileSystem::{
+        GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW, VS_FIXEDFILEINFO,
+    };
+    let wide: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
+    let name = PCWSTR(wide.as_ptr());
+    // SAFETY: `wide` is NUL-terminated and outlives the calls; `buf` is sized
+    // by GetFileVersionInfoSizeW; VerQueryValueW returns a pointer into `buf`
+    // whose length is checked before it is read as VS_FIXEDFILEINFO.
+    unsafe {
+        let size = GetFileVersionInfoSizeW(name, None);
+        if size == 0 {
+            return None;
+        }
+        let mut buf = vec![0u8; size as usize];
+        GetFileVersionInfoW(name, 0, size, buf.as_mut_ptr().cast()).ok()?;
+        let mut info: *mut std::ffi::c_void = std::ptr::null_mut();
+        let mut len = 0u32;
+        let found = VerQueryValueW(buf.as_ptr().cast(), w!("\\"), &mut info, &mut len).as_bool();
+        if !found || info.is_null() || (len as usize) < std::mem::size_of::<VS_FIXEDFILEINFO>() {
+            return None;
+        }
+        let fi = &*(info as *const VS_FIXEDFILEINFO);
+        Some((
+            (fi.dwFileVersionMS >> 16) as u16,
+            (fi.dwFileVersionMS & 0xffff) as u16,
+            (fi.dwFileVersionLS >> 16) as u16,
+        ))
+    }
+}
+
+pub(crate) async fn download_to(
     http: &reqwest::Client,
     url: &str,
     dest: &Path,
@@ -196,131 +305,23 @@ async fn download_to(
 }
 
 pub fn load_session(config_dir: &Path) -> Result<TaggerSession> {
-    let dir = model_dir(config_dir);
-    let model_path = dir.join("model.onnx");
-    let tags_path = dir.join("selected_tags.csv");
-    if !model_path.exists() || !tags_path.exists() {
+    if !is_model_installed(config_dir) {
         return Err(anyhow!("model files not installed"));
     }
-
-    // Point ort's load-dynamic loader at our bundled onnxruntime.dll, ahead of any
-    // older system copy (e.g. C:\Windows\System32\onnxruntime.dll).
-    let dll_path = runtime_dll_path(config_dir);
-    if dll_path.exists() {
-        std::env::set_var("ORT_DYLIB_PATH", &dll_path);
-    } else {
-        return Err(anyhow!(
-            "onnxruntime.dll not found at {:?}. Click 'モデルをダウンロード' to install it.",
-            dll_path
-        ));
-    }
-
-    let session = Session::builder()?
-        .commit_from_file(&model_path)
-        .with_context(|| format!("failed to load ONNX from {:?}", model_path))?;
-    let tags = load_tags(&tags_path)?;
+    ensure_runtime(config_dir)?;
+    let tagger = Tagger::load(&TaggerPaths::in_dir(model_dir(config_dir)))
+        .map_err(|e| anyhow!("failed to load WD-Tagger: {}", e))?;
     Ok(TaggerSession {
-        session,
-        tags,
+        tagger,
         model_name: MODEL_NAME.to_string(),
     })
 }
 
-fn load_tags(path: &Path) -> Result<Vec<TagDef>> {
-    let mut rdr = csv::Reader::from_path(path)?;
-    let headers = rdr.headers()?.clone();
-    let name_idx = headers
-        .iter()
-        .position(|h| h == "name")
-        .ok_or_else(|| anyhow!("tags csv missing 'name' column"))?;
-    let cat_idx = headers
-        .iter()
-        .position(|h| h == "category")
-        .ok_or_else(|| anyhow!("tags csv missing 'category' column"))?;
-    let mut out = Vec::new();
-    for r in rdr.records() {
-        let r = r?;
-        let name = r.get(name_idx).unwrap_or("").to_string();
-        let cat: u32 = r.get(cat_idx).unwrap_or("0").parse().unwrap_or(0);
-        out.push(TagDef { name, category: cat });
-    }
-    Ok(out)
-}
-
-/// Pad to square then resize to (size, size). Output is BGR f32 in [0, 255], NHWC.
-fn preprocess(img: &DynamicImage, size: u32) -> Vec<f32> {
-    let rgb = img.to_rgb8();
-    let (w, h) = rgb.dimensions();
-    let max = w.max(h);
-    let mut padded: ImageBuffer<Rgb<u8>, Vec<u8>> =
-        ImageBuffer::from_pixel(max, max, Rgb([255, 255, 255]));
-    let dx = (max - w) / 2;
-    let dy = (max - h) / 2;
-    for (sx, sy, px) in rgb.enumerate_pixels() {
-        padded.put_pixel(sx + dx, sy + dy, *px);
-    }
-    let resized: ImageBuffer<Rgb<u8>, Vec<u8>> =
-        image::imageops::resize(&padded, size, size, FilterType::Lanczos3);
-    let mut out: Vec<f32> = Vec::with_capacity((size * size * 3) as usize);
-    for px in resized.pixels() {
-        let [r, g, b] = px.0;
-        // BGR ordering
-        out.push(b as f32);
-        out.push(g as f32);
-        out.push(r as f32);
-    }
-    out
-}
-
 impl TaggerSession {
+    /// Tags above the thresholds (general 0.35, character 0.85, rating
+    /// dropped), highest score first.
     pub fn tag_image(&mut self, img: &DynamicImage) -> Result<Vec<(String, f32)>> {
-        let data = preprocess(img, MODEL_INPUT_SIZE);
-        let arr = Array::from_shape_vec(
-            (1, MODEL_INPUT_SIZE as usize, MODEL_INPUT_SIZE as usize, 3),
-            data,
-        )?;
-        let input = Tensor::from_array(arr)?;
-        let input_name = self
-            .session
-            .inputs
-            .first()
-            .ok_or_else(|| anyhow!("model has no inputs"))?
-            .name
-            .clone();
-
-        let key: std::borrow::Cow<'_, str> = std::borrow::Cow::Owned(input_name);
-        let value: Value = input.into_dyn();
-        let pair: (std::borrow::Cow<'_, str>, SessionInputValue) =
-            (key, SessionInputValue::from(value));
-        let outputs: SessionOutputs = self.session.run(vec![pair])?;
-
-        let (_, output_view) = outputs
-            .iter()
-            .next()
-            .ok_or_else(|| anyhow!("no outputs"))?;
-        let extract = output_view.try_extract_tensor::<f32>()?;
-        let probs: &[f32] = extract.1;
-
-        if probs.len() != self.tags.len() {
-            return Err(anyhow!(
-                "tag count ({}) doesn't match model output ({})",
-                self.tags.len(),
-                probs.len()
-            ));
-        }
-
-        let mut result: Vec<(String, f32)> = Vec::new();
-        for (tag, &p) in self.tags.iter().zip(probs.iter()) {
-            let threshold = match tag.category {
-                4 => CHARACTER_THRESHOLD, // character
-                9 => f32::INFINITY,       // rating — skip
-                _ => GENERAL_THRESHOLD,   // general / other
-            };
-            if p >= threshold {
-                result.push((tag.name.clone(), p));
-            }
-        }
-        result.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
-        Ok(result)
+        let tags = self.tagger.tag(img).map_err(|e| anyhow!("{}", e))?;
+        Ok(tags.into_iter().map(|t| (t.name, t.score)).collect())
     }
 }

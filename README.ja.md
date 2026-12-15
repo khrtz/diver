@@ -116,7 +116,8 @@ npm run dev            # http://localhost:4321/diver/
 | [SmilingWolf/wd-vit-tagger-v3](https://huggingface.co/SmilingWolf/wd-vit-tagger-v3) | 自動タグ | Apache-2.0 |
 | [Xenova/clip-vit-base-patch32](https://huggingface.co/Xenova/clip-vit-base-patch32) | 検索用の画像の埋め込み | MIT |
 | [sentence-transformers/clip-ViT-B-32-multilingual-v1](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1) | 検索用の文の埋め込み | Apache-2.0 |
-| [ONNX Runtime 1.22](https://github.com/microsoft/onnxruntime) | モデルの実行 | MIT |
+| [ONNX Runtime 1.31.1](https://github.com/microsoft/onnxruntime) | モデルの実行 | MIT |
+| [clip-multilingual-ort](https://github.com/khrtz/clip-multilingual-ort) | 推論、前処理、pHash | MIT |
 
 ## 構成
 

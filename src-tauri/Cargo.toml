@@ -49,13 +49,10 @@ mime_guess = "2"
 image = "0.25"
 infer = "0.16"
 
-# ML
-ort = { version = "=2.0.0-rc.10", default-features = false, features = ["load-dynamic", "ndarray"] }
-ndarray = "0.16"
-csv = "1"
+# ML: CLIP, WD-Tagger and pHash. ONNX Runtime is loaded at run time from the
+# DLL Diver downloads (see ml.rs), so no binaries are linked at build time.
+clip-multilingual-ort = { git = "https://github.com/khrtz/clip-multilingual-ort", rev = "e5f1f46ac8506c43a9e0a82ddf9d0d63707c80dd", default-features = false, features = ["load-dynamic", "tagger", "phash"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
-tokenizers = { version = "0.20", default-features = false, features = ["onig"] }
-safetensors = "0.4"
 arboard = "3"
 
 # Utils
@@ -66,4 +63,4 @@ futures-util = "0.3"
 notify-rust = "4"
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.58", features = ["Win32_Foundation", "Win32_Storage_CloudFilters"] }
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_Storage_CloudFilters", "Win32_Storage_FileSystem"] }
