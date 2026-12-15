@@ -1,0 +1,127 @@
+---
+import ImportSection from './ImportSection.astro';
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const f = copy.features;
+---
+<section id="features" class="features">
+  <div class="wrap">
+    <p class="kicker mono">{f.kicker}</p>
+
+    <ImportSection copy={copy} />
+
+    <div class="feature feature--board">
+      <div class="feature__copy">
+        <p class="feature__num mono">{f.boardNum}</p>
+        <h3 class="h3">{f.boardHeading}</h3>
+        <p>{f.boardBody}</p>
+      </div>
+      <div class="feature__visual">
+        <div class="board-mock">
+          <div class="board-mock__topbar">
+            <span class="board-mock__dot"></span>
+            <span class="board-mock__title mono">Diver Board — reference wall</span>
+            <span class="board-mock__zoom mono">82%</span>
+          </div>
+          <div class="board-mock__body">
+            <div class="board-mock__tools" aria-hidden="true">
+              {f.boardToolbar.map((tool, index) => (
+                <span class={index === 0 ? 'is-active' : ''}>{tool}</span>
+              ))}
+            </div>
+            <div class="board-mock__canvas">
+              <div class="board-workspace">
+                <div class="board-refs">
+                  <div class="board-card board-card--a"><span>{f.boardMockCards[0]}</span></div>
+                  <div class="board-card board-card--b"><span>{f.boardMockCards[1]}</span></div>
+                  <div class="board-card board-card--c is-selected"><span>{f.boardMockCards[2]}</span></div>
+                  <div class="board-card board-card--d"><span>{f.boardMockCards[3]}</span></div>
+                </div>
+                <div class="board-note">
+                  <strong>{f.boardMemoTitle}</strong>
+                  <span>{f.boardMemoBody}</span>
+                </div>
+              </div>
+            </div>
+            <aside class="board-mock__side">
+              <p class="mono">Layers</p>
+              <ul>
+                {f.boardLayers.map((layer, index) => (
+                  <li class={index === 1 ? 'is-selected' : ''}>
+                    <span></span>{layer}
+                  </li>
+                ))}
+              </ul>
+              <div class="board-inspector">
+                <strong>{f.boardInspectorTitle}</strong>
+                {f.boardInspectorRows.map((row) => (
+                  <div><span>{row.key}</span><b>{row.value}</b></div>
+                ))}
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature feature--rl">
+      <div class="feature__copy">
+        <p class="feature__num mono">{f.dupNum}</p>
+        <h3 class="h3">{f.dupHeading}</h3>
+        <p>{f.dupBody}</p>
+      </div>
+      <div class="feature__visual">
+        <div class="dup-mock">
+          <p class="dup-mock__label mono">{f.dupGroup1}</p>
+          <div class="dup-mock__row">
+            <div class="t is-keep" style="background: linear-gradient(135deg, #6a3a8a, #1f1028)"></div>
+            <div class="t" style="background: linear-gradient(135deg, #5d3478, #1a0d22)"></div>
+            <div class="t" style="background: linear-gradient(135deg, #6a3a8a, #1f1028)"></div>
+            <div class="t" style="background: linear-gradient(135deg, #5a3270, #18091e)"></div>
+          </div>
+          <p class="dup-mock__label mono">{f.dupGroup2}</p>
+          <div class="dup-mock__row">
+            <div class="t is-keep" style="background: linear-gradient(135deg, #2a5a6a, #0e2028)"></div>
+            <div class="t" style="background: linear-gradient(135deg, #285562, #0c1c24)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature feature--lr">
+      <div class="feature__copy">
+        <p class="feature__num mono">{f.tagNum}</p>
+        <h3 class="h3">{f.tagHeading}</h3>
+        <p>{f.tagBody}</p>
+      </div>
+      <div class="feature__visual">
+        <div class="tag-mock">
+          <div class="tag-mock__img" style="background: linear-gradient(135deg, #6a4a3a, #2a1f15)"></div>
+          <div class="tag-mock__tags">
+            <span class="tag mono">1girl</span>
+            <span class="tag mono">long_hair</span>
+            <span class="tag mono">school_uniform</span>
+            <span class="tag mono">sunset</span>
+            <span class="tag mono">looking_back</span>
+            <span class="tag mono">cinematic</span>
+            <span class="tag mono">backlight</span>
+            <span class="tag tag--mute mono">+ 33</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      {f.grid.map((item) => (
+        <div>
+          <h4>{item.title}</h4>
+          <p>{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

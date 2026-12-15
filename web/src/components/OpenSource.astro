@@ -1,0 +1,29 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import { REPO_URL } from '../i18n/links';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const o = copy.openSource;
+---
+<section id="open-source" class="oss">
+  <div class="wrap">
+    <p class="kicker mono">{o.kicker}</p>
+    <div class="oss__head">
+      <h2 class="h2">{o.heading}</h2>
+      <p>{o.body}</p>
+    </div>
+    <ol class="oss__items">
+      {o.items.map((item, i) => (
+        <li>
+          <span class="oss__num mono">{String(i + 1).padStart(2, '0')}</span>
+          <strong>{item.title}</strong>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="btn btn--primary" href={REPO_URL}>{o.cta}</a>
+  </div>
+</section>

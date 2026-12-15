@@ -1,0 +1,165 @@
+import type { SiteCopy } from './types';
+import { REPO_URL, ISSUES_URL, LICENSE_URL, CHANGELOG_URL } from './links';
+
+export const zh: SiteCopy = {
+  meta: {
+    title: 'Diver — 面向创作者与设计师的图片库',
+    description:
+      '面向创作者和设计师的图片合集管理工具。通过 URL 导入 X、pixiv 上的图片与视频，本地整理。重复检测、自动标签、嵌套文件夹。Windows 原生应用。',
+    ogTitle: 'Diver — 创作者的图片库',
+    ogDescription:
+      '支持 X、pixiv URL 导入，pHash 重复检测，WD-Tagger 自动标签，嵌套文件夹与标签。基于 Tauri + Rust 的 Windows 原生应用，完全本地运行。',
+  },
+  nav: {
+    features: '功能',
+    compare: '对比',
+    source: '源代码',
+    faq: '常见问题',
+    download: '下载',
+  },
+  hero: {
+    eyebrow: '免费 · 开源 · Windows',
+    headlineLead: '为创作者打造的，',
+    headlineEm: '图片库',
+    headlineTrail: '。',
+    lede: 'X 和 pixiv 的图片、视频通过 URL 导入，本地素材直接拖放。pHash 重复检测、WD-Tagger 自动标签、嵌套文件夹与标签。',
+    fileClaimTitle: '图片不会被锁进应用内部。',
+    fileClaimBody:
+      'Diver 会在你选择的文件夹里保存普通图片文件。可以在资源管理器中看到，也可以直接用 Photoshop 打开。',
+    fileClaimItems: ['资源管理器可见', 'Photoshop 可直接打开', '删除 Diver 后仍保留'],
+    ctaPrimary: '下载',
+    ctaPrimarySub: 'Windows 10 / 11 · x64',
+    ctaSecondary: '在 GitHub 查看 →',
+    stats: [
+      { value: 'MIT', label: 'license' },
+      { value: '0 byte', label: 'cloud upload' },
+      { value: '原样', label: 'real files' },
+      { value: '4', label: 'UI languages' },
+    ],
+    deviceTitle: 'Diver — 全部',
+    screenshotAlt: 'Diver 的图库界面：左侧是文件夹和收藏集，中间是图片瀑布流，右侧是所选图片的详细信息。',
+  },
+  features: {
+    kicker: 'Features',
+    importNum: '01 / Import',
+    importHeading: '只需粘贴 URL。',
+    importLede:
+      '从 X、pixiv 或任意直链，将图片和视频直接收入本地图片库。开启剪贴板监听后，复制即自动导入。',
+    importChips: {
+      x: ['图片', '视频', '整条推文'],
+      pixiv: ['连作全部', '标签・作者・原 URL'],
+      url: ['通用 URL'],
+    },
+    importArrowChip: '导入',
+    importMockTitle: 'Diver — 全部',
+    importMockMeta: [
+      { key: 'title', value: '夏日街景，黄昏' },
+      { key: 'author', value: '@artist_name' },
+      { key: 'source', value: 'pixiv · 连作 4 张' },
+      { key: 'added', value: '2026-05-03' },
+    ],
+    importBullets: [
+      '剪贴板监听 — 复制即自动导入',
+      '连作与推文中的图片一张不漏',
+      '保留作者、标题、原始 URL',
+      '视频用同一套操作',
+    ],
+    boardNum: '02 / Board',
+    boardHeading: '把收集的图片放到画板上。',
+    boardBody:
+      '图片、便签、箭头、框架都可以放在同一块画布中。用来比较姿势、服装方案和配色方向，作为不同于文件夹的思考空间。',
+    boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
+    boardMockCards: ['候选 A', '候选 B', '候选 C', '候选 D'],
+    boardMemoTitle: '制作备注',
+    boardMemoBody: '采用候选 B 的表情和候选 C 的色彩方向。下一步补充小物和背景。',
+    boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
+    boardInspectorTitle: 'Inspector',
+    boardInspectorRows: [
+      { key: 'layout', value: 'tidy grid' },
+      { key: 'lock', value: 'off' },
+      { key: 'bg', value: 'night' },
+    ],
+    dupNum: '03 / Duplicate detection',
+    dupHeading: 'pHash 重复检测',
+    dupBody:
+      '感知哈希自动将“几乎相同”的图片归为一组。可识别尺寸变化、JPEG 二次压缩、裁剪。每组保留一张，其余一键批量删除。',
+    dupGroup1: '▸ Group 1 — 4 张',
+    dupGroup2: '▸ Group 2 — 2 张',
+    tagNum: '04 / Auto tagging',
+    tagHeading: 'WD-Tagger 自动标签',
+    tagBody:
+      'ONNX 模型分析插画，自动标注角色、服装、构图、画风等标签。每张图几百毫秒，本地推理。',
+    grid: [
+      { title: '多图库', body: '按作品、角色、项目分别建库。各自存放在不同的本地文件夹。' },
+      { title: '普通文件夹保存', body: '真实图片保存在你选择的文件夹中，可直接用资源管理器或 Photoshop 打开。Diver 不会为了应用生成额外的专用文件。' },
+      { title: '嵌套文件夹与合集', body: '文件夹是“物理位置”，合集是“语境分组”。同一张图可加入多个合集。' },
+      { title: 'vim 键位', body: 'j k h l 移动，f 收藏，m 指定移动目标。' },
+      { title: '截图', body: '与 Windows 截图工具联动。截屏即入库。' },
+      { title: '拖放导入', body: '从资源管理器或浏览器拖入。整个文件夹也可以。' },
+      { title: '云同步检测', body: '自动识别 Google Drive、OneDrive 路径，跨设备共享图库。' },
+      { title: '三种视图', body: '瀑布流、网格、列表。连作可分组显示。' },
+      { title: '不劫持文件', body: '不会转换成应用专属黑盒结构。删除 Diver 后，图片仍是普通文件。' },
+      { title: '剪贴板监听', body: '检测复制的图片 URL，经确认后导入。' },
+      { title: '按含义搜索', body: '用 CLIP 以“积雪的桥”这样的句子搜索图片，支持多种语言。' },
+    ],
+  },
+  compare: {
+    kicker: 'Compare',
+    rows: [
+      { label: '存储方式', diver: { kind: 'ok', text: '所选文件夹中的普通文件' }, eagle: { kind: 'meh', text: '应用专用的库结构' } },
+      { label: '其他应用', diver: { kind: 'ok', text: '可在资源管理器 / Photoshop 中直接打开' }, eagle: { kind: 'meh', text: '基本需通过应用' } },
+      { label: 'X / pixiv 导入', diver: { kind: 'ok', text: '通过 URL 导入图片、视频、系列' }, eagle: { kind: 'meh', text: '通过浏览器扩展保存' } },
+      { label: '运行时', diver: { kind: 'ok', text: 'Tauri / Rust' }, eagle: { kind: 'meh', text: 'Electron' } },
+      { label: '云端上传', diver: { kind: 'ok', text: '无' }, eagle: { kind: 'ok', text: '无' } },
+      { label: '源代码', diver: { kind: 'hot', text: '公开 (MIT)' }, eagle: { kind: 'plain', text: '不公开' } },
+      { label: '价格', diver: { kind: 'hot', text: '免费' }, eagle: { kind: 'plain', text: '付费授权' } },
+    ],
+    sources: '来源:',
+  },
+  openSource: {
+    kicker: 'Open source',
+    heading: '以 MIT 许可证开源。',
+    body: 'Diver 是免费的开源软件。没有付费，也没有功能限制，全部源代码都在 GitHub 上。',
+    items: [
+      { title: '全部功能免费', body: 'URL 导入、自动标签、重复检测、语义搜索，全部无限制。' },
+      { title: '数据只在本地', body: '图片和数据库都在你的电脑里。无需注册账号，也不收集使用数据。' },
+      { title: '从源代码构建', body: '安装 Node.js 和 Rust 后，按 README 的步骤即可构建。' },
+    ],
+    cta: '在 GitHub 查看源代码',
+  },
+  faq: {
+    kicker: 'FAQ',
+    items: [
+      { q: '支持的系统', a: 'Windows 10 / 11 (x64)。暂不支持其他系统。' },
+      { q: '价格', a: '免费。基于 MIT 许可证开源，所有功能均可使用。' },
+      { q: '图片保存在哪里', a: '以原始格式保存在你选择的普通 Windows 文件夹中。卸载应用后图片仍然保留，可在资源管理器或 Photoshop 中直接打开。' },
+      { q: 'AI 能离线使用吗', a: 'WD-Tagger 和 CLIP 仅在首次下载模型，之后在本地运行。图片不会离开你的电脑。' },
+      { q: '与 Eagle 的区别', a: '基于 Tauri / Rust，轻量。内置 X / pixiv URL 导入和 WD-Tagger 自动标签。图片保留在普通文件夹中，不会被封装进应用专用结构。源代码公开。' },
+      { q: '从源代码构建', a: '安装 Node.js 20+ 和 Rust (stable)，然后执行 npm install 和 npm run tauri build。详见 README。' },
+    ],
+  },
+  download: {
+    kicker: 'Download',
+    cta: '下载 Windows 版',
+    sub: 'GitHub Releases · Windows 10 / 11 x64',
+    note: '从源代码构建 →',
+  },
+  footer: {
+    productHeading: 'Product',
+    productLinks: [
+      { label: '功能', href: '#features' },
+      { label: '比较', href: '#compare' },
+      { label: '下载', href: '#download' },
+      { label: '更新记录', href: CHANGELOG_URL },
+    ],
+    projectHeading: 'Project',
+    projectLinks: [
+      { label: 'GitHub', href: REPO_URL },
+      { label: 'Issues', href: ISSUES_URL },
+      { label: '许可证 (MIT)', href: LICENSE_URL },
+    ],
+    creditsHeading: 'Credits',
+    credits: '截图中的作品为芝加哥艺术博物馆的公有领域作品 (CC0)。',
+    copyright: '© 2026 khrtz · MIT License',
+  },
+};

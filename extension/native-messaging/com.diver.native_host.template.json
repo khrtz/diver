@@ -1,0 +1,9 @@
+{
+  "name": "com.diver.native_host",
+  "description": "Diver native messaging host",
+  "path": "{{HOST_PATH}}",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://{{EXTENSION_ID}}/"
+  ]
+}

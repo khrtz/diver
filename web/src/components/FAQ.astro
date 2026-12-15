@@ -1,0 +1,21 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+---
+<section id="faq" class="faq">
+  <div class="wrap">
+    <p class="kicker mono">{copy.faq.kicker}</p>
+    <dl>
+      {copy.faq.items.map((item) => (
+        <>
+          <dt>{item.q}</dt>
+          <dd>{item.a}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+</section>

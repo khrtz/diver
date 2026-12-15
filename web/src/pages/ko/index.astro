@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureBlock from '../../components/FeatureBlock.astro';
+import CompareTable from '../../components/CompareTable.astro';
+import OpenSource from '../../components/OpenSource.astro';
+import FAQ from '../../components/FAQ.astro';
+import DownloadCTA from '../../components/DownloadCTA.astro';
+import { getCopy } from '../../i18n';
+const locale = 'ko' as const;
+const copy = getCopy(locale);
+---
+<Base locale={locale}>
+  <Hero copy={copy} />
+  <FeatureBlock copy={copy} />
+  <CompareTable copy={copy} />
+  <OpenSource copy={copy} />
+  <FAQ copy={copy} />
+  <DownloadCTA copy={copy} />
+</Base>

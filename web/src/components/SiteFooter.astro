@@ -1,0 +1,84 @@
+---
+import Logo from './Logo.astro';
+import type { SiteCopy, Locale } from '../i18n/types';
+import { LOCALES, LOCALE_LABEL } from '../i18n';
+import { localePath } from '../i18n';
+
+interface Props {
+  copy: SiteCopy;
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__wrap">
+    <div>
+      <p class="mark mark--small">
+        <Logo />
+        Diver
+      </p>
+      <p class="muted small">{copy.footer.copyright}</p>
+      <nav class="locale-switcher" aria-label="Language">
+        {LOCALES.map((l, i) => (
+          <>
+            <a
+              href={localePath(l, '/')}
+              hreflang={l}
+              aria-current={l === locale ? 'true' : undefined}
+              class:list={['locale-link', { 'is-current': l === locale }]}
+            >{LOCALE_LABEL[l]}</a>
+            {i < LOCALES.length - 1 && <span class="locale-sep" aria-hidden="true">·</span>}
+          </>
+        ))}
+      </nav>
+    </div>
+    <div>
+      <p class="footer-h mono">{copy.footer.productHeading}</p>
+      <ul>
+        {copy.footer.productLinks.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h mono">{copy.footer.projectHeading}</p>
+      <ul>
+        {copy.footer.projectLinks.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h mono">{copy.footer.creditsHeading}</p>
+      <p class="muted small credits">{copy.footer.credits}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .locale-switcher {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+  .locale-link {
+    color: var(--ink-2);
+    transition: color 0.15s ease;
+  }
+  .locale-link:hover { color: var(--blue); }
+  .locale-link.is-current {
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .credits {
+    line-height: 1.6;
+    max-width: 22rem;
+  }
+  .locale-sep {
+    color: var(--ink-3);
+    font-size: 0.85em;
+  }
+</style>

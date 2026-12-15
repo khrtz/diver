@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+import type { SiteCopy } from '../i18n/types';
+import { REPO_URL } from '../i18n/links';
+
+interface Props {
+  copy: SiteCopy;
+  homeHref: string;
+}
+const { copy, homeHref } = Astro.props;
+---
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href={`${homeHref}#top`} aria-label="Diver">
+      <Logo />
+      <span class="mark__name">Diver</span>
+    </a>
+    <nav class="nav">
+      <a href="#features">{copy.nav.features}</a>
+      <a href="#compare">{copy.nav.compare}</a>
+      <a href="#open-source">{copy.nav.source}</a>
+      <a href="#faq">{copy.nav.faq}</a>
+      <a href={REPO_URL}>GitHub</a>
+    </nav>
+    <a class="btn btn--quiet" href="#download">{copy.nav.download}</a>
+  </div>
+</header>

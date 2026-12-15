@@ -1,0 +1,19 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import { RELEASES_URL, BUILD_URL } from '../i18n/links';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+---
+<section id="download" class="download">
+  <div class="wrap download__wrap">
+    <p class="kicker mono">{copy.download.kicker}</p>
+    <a class="btn btn--primary btn--big" href={RELEASES_URL}>
+      {copy.download.cta}
+      <span class="btn__sub mono">{copy.download.sub}</span>
+    </a>
+    <p class="download__hash mono"><a href={BUILD_URL}>{copy.download.note}</a></p>
+  </div>
+</section>

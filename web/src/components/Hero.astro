@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { SiteCopy } from '../i18n/types';
+import { REPO_URL } from '../i18n/links';
+import shot from '../assets/screenshots/library.jpg';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+---
+<section class="hero">
+  <div class="wrap hero__wrap">
+    <p class="eyebrow mono">
+      <span class="eyebrow__dot" aria-hidden="true"></span>
+      {copy.hero.eyebrow}
+    </p>
+    <h1 class="h1">
+      {copy.hero.headlineLead}<br />
+      <em>{copy.hero.headlineEm}</em>{copy.hero.headlineTrail}
+    </h1>
+    <p class="lede">
+      {copy.hero.lede}
+    </p>
+
+    <div class="file-claim">
+      <strong>{copy.hero.fileClaimTitle}</strong>
+      <p>{copy.hero.fileClaimBody}</p>
+      <ul>
+        {copy.hero.fileClaimItems.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn--primary" href="#download">
+        {copy.hero.ctaPrimary}
+        <span class="btn__sub mono">{copy.hero.ctaPrimarySub}</span>
+      </a>
+      <a class="btn btn--text" href={REPO_URL}>{copy.hero.ctaSecondary}</a>
+    </div>
+
+    <ul class="hero__stats">
+      {copy.hero.stats.map((s) => (
+        <li>
+          <strong class="mono">{s.value}</strong>
+          <span class="mono">{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <figure class="device wrap">
+    <div class="device__chrome">
+      <div class="device__dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="device__title mono">{copy.hero.deviceTitle}</div>
+    </div>
+    <Image
+      class="device__shot"
+      src={shot}
+      alt={copy.hero.screenshotAlt}
+      widths={[720, 1440, 2160]}
+      sizes="(max-width: 1200px) 100vw, 1180px"
+      loading="eager"
+    />
+  </figure>
+</section>

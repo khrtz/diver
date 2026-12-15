@@ -1,0 +1,58 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+
+function classFor(kind: 'ok' | 'meh' | 'bad' | 'hot' | 'plain'): string {
+  if (kind === 'plain') return 'mono';
+  return kind;
+}
+---
+<section id="compare" class="compare">
+  <div class="wrap">
+    <p class="kicker mono">{copy.compare.kicker}</p>
+
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Diver</th>
+          <th>Eagle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {copy.compare.rows.map((row) => (
+          <tr>
+            <th>{row.label}</th>
+            <td>
+              {row.diver.kind === 'plain' ? (
+                <span class="mono">{row.diver.text}</span>
+              ) : row.diver.kind === 'hot' ? (
+                <span class="hot mono">{row.diver.text}</span>
+              ) : (
+                <span class={classFor(row.diver.kind)}>{row.diver.text}</span>
+              )}
+            </td>
+            <td>
+              {row.eagle.kind === 'plain' ? (
+                <span class="mono">{row.eagle.text}</span>
+              ) : row.eagle.kind === 'hot' ? (
+                <span class="hot mono">{row.eagle.text}</span>
+              ) : (
+                <span class={classFor(row.eagle.kind)}>{row.eagle.text}</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <p class="cmp__fine mono">
+      {copy.compare.sources}
+      <a href="https://en.eagle.cool/">eagle.cool</a>
+    </p>
+  </div>
+</section>

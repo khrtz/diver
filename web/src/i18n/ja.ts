@@ -1,0 +1,165 @@
+import type { SiteCopy } from './types';
+import { REPO_URL, ISSUES_URL, LICENSE_URL, CHANGELOG_URL } from './links';
+
+export const ja: SiteCopy = {
+  meta: {
+    title: 'Diver — クリエイター・デザイナーのための画像ライブラリ',
+    description:
+      'クリエイター/デザイナー向けの画像コレクション管理。X や pixiv の画像・動画を URL から取り込み、普通のフォルダにそのまま保存。重複検出、自動タグ、階層フォルダ。Windows ネイティブ。',
+    ogTitle: 'Diver — クリエイターのための画像ライブラリ',
+    ogDescription:
+      'X・pixiv URL 取り込み、pHash 重複検出、WD-Tagger 自動タグ。画像はアプリ独自のブラックボックスではなく、ユーザーのフォルダにそのまま保存。',
+  },
+  nav: {
+    features: '機能',
+    compare: '比較',
+    source: 'ソースコード',
+    faq: 'FAQ',
+    download: 'ダウンロード',
+  },
+  hero: {
+    eyebrow: '無料 · オープンソース · Windows',
+    headlineLead: 'クリエイターのための、',
+    headlineEm: '画像ライブラリ',
+    headlineTrail: '。',
+    lede: 'X や pixiv の画像・動画は URL から取り込み、ローカル素材はドロップで取り込み。pHash 重複検出、WD-Tagger 自動タグ、階層フォルダ・タグ。Tauri + Rust の Windows ネイティブ、完全ローカル動作。',
+    fileClaimTitle: '画像は、アプリの中に閉じ込めません。',
+    fileClaimBody:
+      'Diver は保存先に普通の画像ファイルを作ります。Windows のフォルダで見えるし、Photoshop でも直接開けます。',
+    fileClaimItems: ['Explorer で見える', 'Photoshop で開ける', 'Diver を消しても残る'],
+    ctaPrimary: 'ダウンロード',
+    ctaPrimarySub: 'Windows 10 / 11 · x64',
+    ctaSecondary: 'GitHub で見る →',
+    stats: [
+      { value: 'MIT', label: 'license' },
+      { value: '0 byte', label: 'cloud upload' },
+      { value: 'そのまま', label: 'real files' },
+      { value: '4', label: 'UI languages' },
+    ],
+    deviceTitle: 'Diver — すべて',
+    screenshotAlt: 'Diver のライブラリ画面。左にフォルダとコレクション、中央に画像のマソンリー表示、右に選んだ画像の詳細。',
+  },
+  features: {
+    kicker: 'Features',
+    importNum: '01 / Import',
+    importHeading: 'URL を貼るだけ。',
+    importLede:
+      'X・pixiv・直リンクから、画像も動画もローカルライブラリへ。クリップボード監視で、コピーした瞬間に自動取り込みも可能。',
+    importChips: {
+      x: ['画像', '動画', 'スレッド全部'],
+      pixiv: ['連作の全枚数', 'タグ・作者・元URL'],
+      url: ['汎用 URL'],
+    },
+    importArrowChip: '取り込み',
+    importMockTitle: 'Diver — すべて',
+    importMockMeta: [
+      { key: 'title', value: '夏の街、夕方' },
+      { key: 'author', value: '@artist_name' },
+      { key: 'source', value: 'pixiv · 連作 4 枚' },
+      { key: 'added', value: '2026-05-03' },
+    ],
+    importBullets: [
+      'クリップボード監視 — コピーで自動取り込み',
+      '連作・スレッドの全画像を漏れなく',
+      '投稿者・タイトル・元 URL を保持',
+      '動画も同じ操作で',
+    ],
+    boardNum: '02 / Board',
+    boardHeading: '集めた画像を、ボードで並べる。',
+    boardBody:
+      '参考画像、付箋、矢印、フレームを同じキャンバスに配置。ポーズ比較、衣装案、色味の方向性を、フォルダとは別の「考える場所」として整理できます。',
+    boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
+    boardMockCards: ['候補 A', '候補 B', '候補 C', '候補 D'],
+    boardMemoTitle: '制作メモ',
+    boardMemoBody: '候補 B の表情と、候補 C の色味を採用。次は小物と背景だけ追加する。',
+    boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
+    boardInspectorTitle: 'Inspector',
+    boardInspectorRows: [
+      { key: 'layout', value: 'tidy grid' },
+      { key: 'lock', value: 'off' },
+      { key: 'bg', value: 'night' },
+    ],
+    dupNum: '03 / Duplicate detection',
+    dupHeading: 'pHash 重複検出',
+    dupBody:
+      '知覚ハッシュで「ほぼ同じ画像」を自動グルーピング。リサイズ違い、JPEG 再エンコ、トリミングを検出。グループ単位で 1 件残して他を一括削除。',
+    dupGroup1: '▸ Group 1 — 4 件',
+    dupGroup2: '▸ Group 2 — 2 件',
+    tagNum: '04 / Auto tagging',
+    tagHeading: 'WD-Tagger 自動タグ',
+    tagBody:
+      'ONNX モデルがイラストを解析。キャラクター・服装・構図・画風タグを自動付与。1 枚あたり数百ms、ローカル実行。',
+    grid: [
+      { title: 'マルチライブラリ', body: '作品・キャラ・案件ごとに独立。それぞれ別の PC フォルダに保管。' },
+      { title: '普通のフォルダに保存', body: '画像の実体はユーザーが選んだフォルダの中。Photoshop でも Explorer でも、そのまま開ける。アプリのための余計なファイルは生成しません。' },
+      { title: '階層フォルダ・コレクション', body: 'フォルダは「物理」、コレクションは「文脈」。同じ画像を複数コレクションに。' },
+      { title: 'vim キーバインド', body: 'j k h l 移動、f お気に入り、m 移動先指定。' },
+      { title: 'スクリーンショット', body: 'Win スニッピングツール連携。撮影と同時にライブラリへ。' },
+      { title: 'ドラッグ & ドロップ', body: 'エクスプローラ・ブラウザから D&D 取り込み。フォルダごと可。' },
+      { title: 'クラウド同期検出', body: 'Google Drive / OneDrive 配下を自動検出、他端末と共有。' },
+      { title: '3 種のビュー', body: 'マソンリー / グリッド / リスト。グルーピング表示で連作も。' },
+      { title: 'ファイル横取りなし', body: 'アプリ専用のブラックボックスに変換しない。Diver を消しても画像は普通のファイルとして残る。' },
+      { title: 'クリップボード監視', body: 'コピーした画像 URL を検出、確認経由で取り込み。' },
+      { title: '意味で探す', body: 'CLIP で「雪の積もった橋」のような文から画像を検索。日本語でも英語でも。' },
+    ],
+  },
+  compare: {
+    kicker: 'Compare',
+    rows: [
+      { label: '保存の形', diver: { kind: 'ok', text: '選んだフォルダに普通のファイル' }, eagle: { kind: 'meh', text: 'ライブラリ専用の構造' } },
+      { label: '外部アプリ', diver: { kind: 'ok', text: 'Explorer / Photoshop で直接開ける' }, eagle: { kind: 'meh', text: 'アプリ経由が基本' } },
+      { label: 'X / pixiv 取り込み', diver: { kind: 'ok', text: 'URL から画像・動画・連作' }, eagle: { kind: 'meh', text: 'ブラウザ拡張から保存' } },
+      { label: 'ランタイム', diver: { kind: 'ok', text: 'Tauri / Rust' }, eagle: { kind: 'meh', text: 'Electron' } },
+      { label: 'クラウド送信', diver: { kind: 'ok', text: '無し' }, eagle: { kind: 'ok', text: '無し' } },
+      { label: 'ソースコード', diver: { kind: 'hot', text: '公開 (MIT)' }, eagle: { kind: 'plain', text: '非公開' } },
+      { label: '価格', diver: { kind: 'hot', text: '無料' }, eagle: { kind: 'plain', text: '有料ライセンス' } },
+    ],
+    sources: '出典:',
+  },
+  openSource: {
+    kicker: 'Open source',
+    heading: 'MIT ライセンスで公開。',
+    body: 'Diver は無料のオープンソースです。課金や機能の制限はなく、ソースコードはすべて GitHub にあります。',
+    items: [
+      { title: '全機能が無料', body: 'URL 取り込み、自動タグ、重複検出、意味検索まで、制限なしで使えます。' },
+      { title: 'データは手元だけ', body: '画像もデータベースも自分の PC の中。アカウント登録も利用状況の送信もありません。' },
+      { title: 'ソースからビルド', body: 'Node.js と Rust があれば、README の手順でそのままビルドできます。' },
+    ],
+    cta: 'GitHub でソースを見る',
+  },
+  faq: {
+    kicker: 'FAQ',
+    items: [
+      { q: '対応 OS', a: 'Windows 10 / 11 (x64)。ほかの OS は未対応。' },
+      { q: '料金', a: '無料。MIT ライセンスのオープンソースで、すべての機能を使えます。' },
+      { q: '画像の保存先', a: 'ユーザーが選んだ普通の Windows フォルダに、そのままのファイル形式で保存。アプリを消しても画像は残る。Explorer でも Photoshop でも直接開ける。' },
+      { q: 'AI のオフライン動作', a: 'WD-Tagger と CLIP は初回だけモデルをダウンロードし、以降はローカルで実行。画像は外に出ない。' },
+      { q: 'Eagle との違い', a: 'Tauri / Rust で軽量。X / pixiv の URL 取り込みと WD-Tagger の自動タグを標準で搭載。画像は普通のフォルダに残し、アプリ独自の構造に閉じ込めない。ソースコードも公開。' },
+      { q: 'ソースからのビルド', a: 'Node.js 20 以上と Rust (stable) を入れて npm install、npm run tauri build。手順は README に。' },
+    ],
+  },
+  download: {
+    kicker: 'Download',
+    cta: 'Windows 版をダウンロード',
+    sub: 'GitHub Releases · Windows 10 / 11 x64',
+    note: 'ソースからビルドする →',
+  },
+  footer: {
+    productHeading: 'Product',
+    productLinks: [
+      { label: '機能', href: '#features' },
+      { label: '比較', href: '#compare' },
+      { label: 'ダウンロード', href: '#download' },
+      { label: '変更履歴', href: CHANGELOG_URL },
+    ],
+    projectHeading: 'Project',
+    projectLinks: [
+      { label: 'GitHub', href: REPO_URL },
+      { label: 'Issues', href: ISSUES_URL },
+      { label: 'ライセンス (MIT)', href: LICENSE_URL },
+    ],
+    creditsHeading: 'Credits',
+    credits: '画面写真の作品はシカゴ美術館のパブリックドメイン作品 (CC0)。',
+    copyright: '© 2026 khrtz · MIT License',
+  },
+};

@@ -1,0 +1,9 @@
+---
+import { BASE } from '../i18n/links';
+
+interface Props {
+  class?: string;
+}
+const { class: className = 'mark__icon' } = Astro.props;
+---
+<img class={className} src={`${BASE}favicon.svg`} alt="" width="28" height="28" />

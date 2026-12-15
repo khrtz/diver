@@ -1,0 +1,98 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const f = copy.features;
+---
+<div class="feature-main">
+  <div class="feature-main__intro">
+    <p class="feature__num mono">{f.importNum}</p>
+    <h3 class="h3">{f.importHeading}</h3>
+    <p class="lede">{f.importLede}</p>
+  </div>
+
+  <div class="imp-viz">
+    <div class="imp-viz__sources">
+      <div class="src-card">
+        <div class="src-card__head">
+          <span class="src-card__brand src-card__brand--x" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+          </span>
+          <strong>X (Twitter)</strong>
+        </div>
+        <code class="src-card__url">x.com/.../status/...</code>
+        <div class="src-card__chips">
+          <span class="chip">{f.importChips.x[0]}</span>
+          <span class="chip chip--video">{f.importChips.x[1]}</span>
+          <span class="chip">{f.importChips.x[2]}</span>
+        </div>
+      </div>
+
+      <div class="src-card">
+        <div class="src-card__head">
+          <span class="src-card__brand src-card__brand--pixiv" aria-hidden="true">P</span>
+          <strong>pixiv</strong>
+        </div>
+        <code class="src-card__url">pixiv.net/artworks/...</code>
+        <div class="src-card__chips">
+          <span class="chip">{f.importChips.pixiv[0]}</span>
+          <span class="chip">{f.importChips.pixiv[1]}</span>
+        </div>
+      </div>
+
+      <div class="src-card">
+        <div class="src-card__head">
+          <span class="src-card__brand src-card__brand--url" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+          </span>
+          <strong>{f.importChips.url[0]}</strong>
+        </div>
+        <code class="src-card__url">.jpg / .png / .webm / .mp4</code>
+        <div class="src-card__chips">
+          <span class="chip">{f.importChips.url[0]}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="imp-viz__arrow" aria-hidden="true">
+      <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 18 Q 50 18 80 38" />
+        <path d="M5 40 L 80 40" />
+        <path d="M5 62 Q 50 62 80 42" />
+        <path d="M72 32 L 84 40 L 72 48" />
+      </svg>
+      <span class="imp-viz__chip">{f.importArrowChip}</span>
+    </div>
+
+    <div class="imp-viz__result">
+      <div class="result-mock">
+        <div class="result-mock__chrome">
+          <span class="result-mock__dot"></span>
+          <span class="mono">{f.importMockTitle}</span>
+        </div>
+        <div class="result-mock__grid">
+          <div class="tile scene scene-portrait-warm"></div>
+          <div class="tile scene scene-night"></div>
+          <div class="tile scene scene-bloom"></div>
+          <div class="tile scene scene-cyber"></div>
+          <div class="tile scene scene-ocean"></div>
+          <div class="tile scene scene-portrait-cool"></div>
+        </div>
+        <div class="result-mock__meta">
+          {f.importMockMeta.map((m) => (
+            <div class="meta-row"><span class="meta-key">{m.key}</span><span class="meta-val">{m.value}</span></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="imp-viz__bullets">
+    {f.importBullets.map((b) => (
+      <li>{b}</li>
+    ))}
+  </ul>
+</div>

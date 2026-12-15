@@ -1,0 +1,165 @@
+import type { SiteCopy } from './types';
+import { REPO_URL, ISSUES_URL, LICENSE_URL, CHANGELOG_URL } from './links';
+
+export const en: SiteCopy = {
+  meta: {
+    title: 'Diver — Image library for creators and designers',
+    description:
+      'Image collection management for creators and designers. Import images and videos from X and pixiv URLs, then keep the real files in normal folders. Duplicate detection, auto tagging, nested folders. Native Windows.',
+    ogTitle: 'Diver — Image library for creators',
+    ogDescription:
+      'X and pixiv URL import, pHash duplicate detection, WD-Tagger auto-tagging. Real files stay in your folders, not an app-only black box.',
+  },
+  nav: {
+    features: 'Features',
+    compare: 'Compare',
+    source: 'Source',
+    faq: 'FAQ',
+    download: 'Download',
+  },
+  hero: {
+    eyebrow: 'Free · Open source · Windows',
+    headlineLead: 'An image library, ',
+    headlineEm: 'for creators',
+    headlineTrail: '.',
+    lede: 'Pull images and videos from X and pixiv by URL, drop in local files. pHash duplicate detection, WD-Tagger auto tags, nested folders and tags. Native Windows on Tauri + Rust, fully local.',
+    fileClaimTitle: 'Your images are not locked inside the app.',
+    fileClaimBody:
+      'Diver writes normal image files to the folder you choose. You can see them in Explorer and open them directly in Photoshop.',
+    fileClaimItems: ['Visible in Explorer', 'Open in Photoshop', 'Still there if Diver is removed'],
+    ctaPrimary: 'Download',
+    ctaPrimarySub: 'Windows 10 / 11 · x64',
+    ctaSecondary: 'View on GitHub →',
+    stats: [
+      { value: 'MIT', label: 'license' },
+      { value: '0 byte', label: 'cloud upload' },
+      { value: 'plain', label: 'real files' },
+      { value: '4', label: 'UI languages' },
+    ],
+    deviceTitle: 'Diver — All',
+    screenshotAlt: 'The Diver library: folders and collections on the left, a masonry grid of images in the middle, details of the selected image on the right.',
+  },
+  features: {
+    kicker: 'Features',
+    importNum: '01 / Import',
+    importHeading: 'Just paste a URL.',
+    importLede:
+      'Pull images and videos from X, pixiv, or any direct link straight into your local library. Clipboard watcher imports the moment you copy.',
+    importChips: {
+      x: ['Images', 'Videos', 'Whole thread'],
+      pixiv: ['Full series', 'Tags · author · source'],
+      url: ['Generic URL'],
+    },
+    importArrowChip: 'Import',
+    importMockTitle: 'Diver — All',
+    importMockMeta: [
+      { key: 'title', value: 'Summer street, dusk' },
+      { key: 'author', value: '@artist_name' },
+      { key: 'source', value: 'pixiv · 4 of series' },
+      { key: 'added', value: '2026-05-03' },
+    ],
+    importBullets: [
+      'Clipboard watcher — copy to import',
+      'Every image in series and threads',
+      'Author, title, and source URL kept',
+      'Videos handled the same way',
+    ],
+    boardNum: '02 / Board',
+    boardHeading: 'Arrange references on a board.',
+    boardBody:
+      'Place images, sticky notes, arrows, and frames on one canvas. Compare poses, outfit ideas, and color direction in a thinking space separate from folders.',
+    boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
+    boardMockCards: ['Option A', 'Option B', 'Option C', 'Option D'],
+    boardMemoTitle: 'Design note',
+    boardMemoBody: 'Use the expression from option B and the color mood from option C. Add props and background next.',
+    boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
+    boardInspectorTitle: 'Inspector',
+    boardInspectorRows: [
+      { key: 'layout', value: 'tidy grid' },
+      { key: 'lock', value: 'off' },
+      { key: 'bg', value: 'night' },
+    ],
+    dupNum: '03 / Duplicate detection',
+    dupHeading: 'pHash duplicate detection',
+    dupBody:
+      'Perceptual hashing groups near-identical images automatically. Catches resizes, JPEG re-encodes, and crops. Keep one per group, delete the rest in one click.',
+    dupGroup1: '▸ Group 1 — 4 items',
+    dupGroup2: '▸ Group 2 — 2 items',
+    tagNum: '04 / Auto tagging',
+    tagHeading: 'WD-Tagger auto tags',
+    tagBody:
+      'An ONNX model analyzes illustrations and assigns character, outfit, composition, and style tags. A few hundred milliseconds per image, fully local.',
+    grid: [
+      { title: 'Multi-library', body: 'A separate library per project, character, or client. Each stored in its own folder on disk.' },
+      { title: 'Plain folder storage', body: 'Real images stay in folders you choose. Open them directly from Explorer or Photoshop. Diver does not generate extra app-only files for your library.' },
+      { title: 'Nested folders & collections', body: 'Folders are physical, collections are contextual. The same image can live in many collections.' },
+      { title: 'vim keybindings', body: 'j k h l to move, f to favorite, m to set move target.' },
+      { title: 'Screenshots', body: 'Hooks into Windows Snipping Tool. Captures land in the library on shot.' },
+      { title: 'Drag & drop', body: 'Drag from Explorer or your browser. Whole folders work too.' },
+      { title: 'Cloud sync detection', body: 'Detects libraries inside Google Drive or OneDrive and shares across devices.' },
+      { title: 'Three views', body: 'Masonry, grid, or list. Series collapse into a single tile.' },
+      { title: 'No file hijacking', body: 'No conversion to an app-only black box. Delete Diver and your images remain plain files.' },
+      { title: 'Clipboard watcher', body: 'Detects copied image URLs and imports through a confirm dialog.' },
+      { title: 'Search by meaning', body: 'Find images with a sentence like "a bridge covered in snow" using CLIP, in English or Japanese.' },
+    ],
+  },
+  compare: {
+    kicker: 'Compare',
+    rows: [
+      { label: 'Storage', diver: { kind: 'ok', text: 'Plain files in your folder' }, eagle: { kind: 'meh', text: 'App-specific library layout' } },
+      { label: 'Other apps', diver: { kind: 'ok', text: 'Open directly in Explorer / Photoshop' }, eagle: { kind: 'meh', text: 'Mostly through the app' } },
+      { label: 'X / pixiv import', diver: { kind: 'ok', text: 'Images, videos, whole series by URL' }, eagle: { kind: 'meh', text: 'Save via browser extension' } },
+      { label: 'Runtime', diver: { kind: 'ok', text: 'Tauri / Rust' }, eagle: { kind: 'meh', text: 'Electron' } },
+      { label: 'Cloud upload', diver: { kind: 'ok', text: 'None' }, eagle: { kind: 'ok', text: 'None' } },
+      { label: 'Source code', diver: { kind: 'hot', text: 'Open (MIT)' }, eagle: { kind: 'plain', text: 'Closed' } },
+      { label: 'Price', diver: { kind: 'hot', text: 'Free' }, eagle: { kind: 'plain', text: 'Paid license' } },
+    ],
+    sources: 'Source:',
+  },
+  openSource: {
+    kicker: 'Open source',
+    heading: 'Released under the MIT License.',
+    body: 'Diver is free and open source. No payments, no locked features, and the whole source is on GitHub.',
+    items: [
+      { title: 'Every feature, free', body: 'URL import, auto tagging, duplicate detection and semantic search, with no limits.' },
+      { title: 'Your data stays local', body: 'Images and the database live on your PC. No account, no usage tracking.' },
+      { title: 'Build it yourself', body: 'With Node.js and Rust installed, the steps in the README build it as is.' },
+    ],
+    cta: 'Browse the source on GitHub',
+  },
+  faq: {
+    kicker: 'FAQ',
+    items: [
+      { q: 'Supported OS', a: 'Windows 10 / 11 (x64). Other systems are not supported yet.' },
+      { q: 'Price', a: 'Free. Diver is open source under the MIT License, with every feature available.' },
+      { q: 'Where images are stored', a: 'In a normal Windows folder you choose, in their original format. They stay if you remove the app, and open directly in Explorer or Photoshop.' },
+      { q: 'Does the AI work offline?', a: 'WD-Tagger and CLIP download their models once, then run locally. Your images never leave your PC.' },
+      { q: 'How is it different from Eagle?', a: 'Lightweight Tauri / Rust. X / pixiv URL import and WD-Tagger auto tags built in. Images stay in normal folders, not an app-specific layout. And the source is open.' },
+      { q: 'Building from source', a: 'Install Node.js 20+ and stable Rust, then npm install and npm run tauri build. See the README.' },
+    ],
+  },
+  download: {
+    kicker: 'Download',
+    cta: 'Download for Windows',
+    sub: 'GitHub Releases · Windows 10 / 11 x64',
+    note: 'Build from source →',
+  },
+  footer: {
+    productHeading: 'Product',
+    productLinks: [
+      { label: 'Features', href: '#features' },
+      { label: 'Compare', href: '#compare' },
+      { label: 'Download', href: '#download' },
+      { label: 'Changelog', href: CHANGELOG_URL },
+    ],
+    projectHeading: 'Project',
+    projectLinks: [
+      { label: 'GitHub', href: REPO_URL },
+      { label: 'Issues', href: ISSUES_URL },
+      { label: 'License (MIT)', href: LICENSE_URL },
+    ],
+    creditsHeading: 'Credits',
+    credits: 'Artworks in the screenshots are public domain works from the Art Institute of Chicago (CC0).',
+    copyright: '© 2026 khrtz · MIT License',
+  },
+};

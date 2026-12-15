@@ -1,0 +1,165 @@
+import type { SiteCopy } from './types';
+import { REPO_URL, ISSUES_URL, LICENSE_URL, CHANGELOG_URL } from './links';
+
+export const ko: SiteCopy = {
+  meta: {
+    title: 'Diver — 크리에이터·디자이너를 위한 이미지 라이브러리',
+    description:
+      '크리에이터와 디자이너를 위한 이미지 컬렉션 관리. X와 pixiv의 이미지·영상을 URL로 가져오고 로컬에서 정리. 중복 검출, 자동 태그, 중첩 폴더. Windows 네이티브.',
+    ogTitle: 'Diver — 크리에이터를 위한 이미지 라이브러리',
+    ogDescription:
+      'X·pixiv URL 가져오기, pHash 중복 검출, WD-Tagger 자동 태그, 중첩 폴더와 태그. Tauri + Rust 기반 Windows 네이티브, 완전 로컬 동작.',
+  },
+  nav: {
+    features: '기능',
+    compare: '비교',
+    source: '소스 코드',
+    faq: 'FAQ',
+    download: '다운로드',
+  },
+  hero: {
+    eyebrow: '무료 · 오픈 소스 · Windows',
+    headlineLead: '크리에이터를 위한, ',
+    headlineEm: '이미지 라이브러리',
+    headlineTrail: '.',
+    lede: 'X와 pixiv의 이미지·영상은 URL로, 로컬 파일은 드롭으로 가져옵니다. pHash 중복 검출, WD-Tagger 자동 태그, 중첩 폴더와 태그.',
+    fileClaimTitle: '이미지를 앱 안에 가두지 않습니다.',
+    fileClaimBody:
+      'Diver는 사용자가 선택한 폴더에 일반 이미지 파일로 저장합니다. Explorer에서 보이고 Photoshop에서 바로 열 수 있습니다.',
+    fileClaimItems: ['Explorer에서 보임', 'Photoshop에서 바로 열기', 'Diver를 지워도 남음'],
+    ctaPrimary: '다운로드',
+    ctaPrimarySub: 'Windows 10 / 11 · x64',
+    ctaSecondary: 'GitHub에서 보기 →',
+    stats: [
+      { value: 'MIT', label: 'license' },
+      { value: '0 byte', label: 'cloud upload' },
+      { value: '그대로', label: 'real files' },
+      { value: '4', label: 'UI languages' },
+    ],
+    deviceTitle: 'Diver — 전체',
+    screenshotAlt: 'Diver 라이브러리 화면. 왼쪽에 폴더와 컬렉션, 가운데에 이미지 메이슨리 보기, 오른쪽에 선택한 이미지의 상세 정보.',
+  },
+  features: {
+    kicker: 'Features',
+    importNum: '01 / Import',
+    importHeading: 'URL만 붙여 넣으면 됩니다.',
+    importLede:
+      'X, pixiv, 직링크에서 이미지와 영상을 그대로 로컬 라이브러리로. 클립보드 감시를 켜면 복사하는 순간 자동으로 가져옵니다.',
+    importChips: {
+      x: ['이미지', '영상', '스레드 전체'],
+      pixiv: ['연작 전체', '태그·작가·원본 URL'],
+      url: ['일반 URL'],
+    },
+    importArrowChip: '가져오기',
+    importMockTitle: 'Diver — 전체',
+    importMockMeta: [
+      { key: 'title', value: '여름 거리, 해질녘' },
+      { key: 'author', value: '@artist_name' },
+      { key: 'source', value: 'pixiv · 연작 4장' },
+      { key: 'added', value: '2026-05-03' },
+    ],
+    importBullets: [
+      '클립보드 감시 — 복사하면 자동 가져오기',
+      '연작과 스레드의 이미지를 빠짐없이',
+      '작가, 제목, 원본 URL을 그대로 보존',
+      '영상도 같은 방식으로',
+    ],
+    boardNum: '02 / Board',
+    boardHeading: '모은 이미지를 보드에 펼쳐 놓으세요.',
+    boardBody:
+      '이미지, 메모, 화살표, 프레임을 하나의 캔버스에 배치합니다. 포즈, 의상 아이디어, 색감 방향을 폴더와는 다른 생각의 공간에서 정리할 수 있습니다.',
+    boardToolbar: ['V', 'H', 'T', 'N', 'R', 'O', 'A', 'F'],
+    boardMockCards: ['후보 A', '후보 B', '후보 C', '후보 D'],
+    boardMemoTitle: '제작 메모',
+    boardMemoBody: '후보 B의 표정과 후보 C의 색감을 사용. 다음에는 소품과 배경만 추가합니다.',
+    boardLayers: ['Frame / outfit refs', 'selected image', 'sticky memo', 'arrow note'],
+    boardInspectorTitle: 'Inspector',
+    boardInspectorRows: [
+      { key: 'layout', value: 'tidy grid' },
+      { key: 'lock', value: 'off' },
+      { key: 'bg', value: 'night' },
+    ],
+    dupNum: '03 / Duplicate detection',
+    dupHeading: 'pHash 중복 검출',
+    dupBody:
+      '지각 해시로 “거의 같은 이미지”를 자동 그룹화. 리사이즈, JPEG 재인코딩, 크롭까지 잡아냅니다. 그룹마다 한 장만 남기고 나머지를 한 번에 삭제.',
+    dupGroup1: '▸ Group 1 — 4장',
+    dupGroup2: '▸ Group 2 — 2장',
+    tagNum: '04 / Auto tagging',
+    tagHeading: 'WD-Tagger 자동 태그',
+    tagBody:
+      'ONNX 모델이 일러스트를 분석해 캐릭터, 의상, 구도, 화풍 태그를 자동으로 부여합니다. 한 장당 수백 ms, 로컬 실행.',
+    grid: [
+      { title: '멀티 라이브러리', body: '작품·캐릭터·프로젝트별로 라이브러리를 분리. 각각 다른 PC 폴더에 저장됩니다.' },
+      { title: '일반 폴더에 저장', body: '실제 이미지는 사용자가 선택한 폴더에 남습니다. Explorer나 Photoshop에서 그대로 열 수 있습니다. 앱을 위한 불필요한 전용 파일을 생성하지 않습니다.' },
+      { title: '중첩 폴더와 컬렉션', body: '폴더는 “물리적 위치”, 컬렉션은 “문맥”. 같은 이미지를 여러 컬렉션에 둘 수 있습니다.' },
+      { title: 'vim 키 바인딩', body: 'j k h l로 이동, f로 즐겨찾기, m으로 이동 대상 지정.' },
+      { title: '스크린샷', body: 'Windows 캡처 도구와 연동. 캡처와 동시에 라이브러리에 들어갑니다.' },
+      { title: '드래그 & 드롭', body: '탐색기·브라우저에서 끌어다 놓기. 폴더째도 가능합니다.' },
+      { title: '클라우드 동기화 감지', body: 'Google Drive·OneDrive 경로를 자동 감지해 다른 기기와 공유합니다.' },
+      { title: '세 가지 뷰', body: '메이슨리·그리드·리스트. 연작은 그룹으로 묶여 표시됩니다.' },
+      { title: '파일을 가로채지 않음', body: '앱 전용 블랙박스 구조로 변환하지 않습니다. Diver를 지워도 이미지는 일반 파일로 남습니다.' },
+      { title: '클립보드 감시', body: '복사된 이미지 URL을 감지해 확인 후 가져옵니다.' },
+      { title: '의미로 찾기', body: 'CLIP으로 "눈 덮인 다리" 같은 문장으로 이미지를 검색. 여러 언어를 지원합니다.' },
+    ],
+  },
+  compare: {
+    kicker: 'Compare',
+    rows: [
+      { label: '저장 방식', diver: { kind: 'ok', text: '선택한 폴더에 일반 파일' }, eagle: { kind: 'meh', text: '앱 전용 라이브러리 구조' } },
+      { label: '다른 앱', diver: { kind: 'ok', text: '탐색기 / Photoshop에서 바로 열기' }, eagle: { kind: 'meh', text: '주로 앱을 거쳐야 함' } },
+      { label: 'X / pixiv 가져오기', diver: { kind: 'ok', text: 'URL로 이미지·동영상·연작' }, eagle: { kind: 'meh', text: '브라우저 확장으로 저장' } },
+      { label: '런타임', diver: { kind: 'ok', text: 'Tauri / Rust' }, eagle: { kind: 'meh', text: 'Electron' } },
+      { label: '클라우드 전송', diver: { kind: 'ok', text: '없음' }, eagle: { kind: 'ok', text: '없음' } },
+      { label: '소스 코드', diver: { kind: 'hot', text: '공개 (MIT)' }, eagle: { kind: 'plain', text: '비공개' } },
+      { label: '가격', diver: { kind: 'hot', text: '무료' }, eagle: { kind: 'plain', text: '유료 라이선스' } },
+    ],
+    sources: '출처:',
+  },
+  openSource: {
+    kicker: 'Open source',
+    heading: 'MIT 라이선스로 공개.',
+    body: 'Diver는 무료 오픈 소스입니다. 결제도 기능 제한도 없고, 소스 코드는 모두 GitHub에 있습니다.',
+    items: [
+      { title: '모든 기능 무료', body: 'URL 가져오기, 자동 태그, 중복 검출, 의미 검색까지 제한 없이 쓸 수 있습니다.' },
+      { title: '데이터는 내 PC에만', body: '이미지도 데이터베이스도 내 PC 안에. 계정 등록도 사용 정보 전송도 없습니다.' },
+      { title: '소스에서 빌드', body: 'Node.js와 Rust가 있으면 README의 순서대로 바로 빌드할 수 있습니다.' },
+    ],
+    cta: 'GitHub에서 소스 보기',
+  },
+  faq: {
+    kicker: 'FAQ',
+    items: [
+      { q: '지원 OS', a: 'Windows 10 / 11 (x64). 다른 OS는 아직 지원하지 않습니다.' },
+      { q: '가격', a: '무료. MIT 라이선스 오픈 소스로 모든 기능을 쓸 수 있습니다.' },
+      { q: '이미지 저장 위치', a: '직접 고른 일반 Windows 폴더에 원래 형식 그대로 저장. 앱을 지워도 이미지는 남고, 탐색기나 Photoshop에서 바로 열립니다.' },
+      { q: 'AI 오프라인 동작', a: 'WD-Tagger와 CLIP은 처음 한 번만 모델을 내려받고 이후에는 로컬에서 실행. 이미지는 밖으로 나가지 않습니다.' },
+      { q: 'Eagle과의 차이', a: 'Tauri / Rust로 가벼움. X / pixiv URL 가져오기와 WD-Tagger 자동 태그를 기본 탑재. 이미지는 일반 폴더에 남기고 앱 전용 구조에 가두지 않습니다. 소스 코드도 공개.' },
+      { q: '소스에서 빌드', a: 'Node.js 20 이상과 Rust (stable)를 설치하고 npm install, npm run tauri build. 자세한 내용은 README.' },
+    ],
+  },
+  download: {
+    kicker: 'Download',
+    cta: 'Windows용 다운로드',
+    sub: 'GitHub Releases · Windows 10 / 11 x64',
+    note: '소스에서 빌드 →',
+  },
+  footer: {
+    productHeading: 'Product',
+    productLinks: [
+      { label: '기능', href: '#features' },
+      { label: '비교', href: '#compare' },
+      { label: '다운로드', href: '#download' },
+      { label: '변경 기록', href: CHANGELOG_URL },
+    ],
+    projectHeading: 'Project',
+    projectLinks: [
+      { label: 'GitHub', href: REPO_URL },
+      { label: 'Issues', href: ISSUES_URL },
+      { label: '라이선스 (MIT)', href: LICENSE_URL },
+    ],
+    creditsHeading: 'Credits',
+    credits: '스크린샷의 작품은 시카고 미술관의 퍼블릭 도메인 작품 (CC0)입니다.',
+    copyright: '© 2026 khrtz · MIT License',
+  },
+};
