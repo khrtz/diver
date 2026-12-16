@@ -11,6 +11,7 @@ mod probes;
 mod reporter;
 mod state;
 mod thumb;
+mod update;
 mod url_import;
 
 use tauri::Manager;
@@ -52,6 +53,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
+            update::check_update,
+            update::install_update,
             commands::list_libraries,
             commands::add_library,
             commands::rename_library,

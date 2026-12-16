@@ -297,5 +297,19 @@
   "import": {
     "fileFallback": "ファイル",
     "filesCount": "{{count}} 個のファイル/フォルダ"
+  },
+  "update": {
+    "available": "Diver {{version}} が出ています",
+    "install": "更新",
+    "later": "あとで",
+    "notes": "変更点",
+    "downloading": "ダウンロード中 {{pct}}%",
+    "failed": "更新に失敗しました: {{error}}",
+    "title": "アップデート",
+    "current": "今の版 {{version}}",
+    "check": "更新を確認",
+    "checking": "確認中…",
+    "latest": "最新です",
+    "newer": "{{version}} があります"
   }
 }

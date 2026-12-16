@@ -51,7 +51,7 @@ Tauri 2、Rust、React 製。Windows 10 / 11 (x64) 対応。
 
 ## インストール
 
-1. [Releases](https://github.com/khrtz/diver/releases/latest) から最新の `.msi` か `-setup.exe` をダウンロード。
+1. [Releases](https://github.com/khrtz/diver/releases/latest) から最新の `-setup.exe` をダウンロード。
 2. インストーラーを実行して **Diver** を起動。
 3. ライブラリにするフォルダを選ぶ。中に `images/` と `thumbs/` が作られます。
 

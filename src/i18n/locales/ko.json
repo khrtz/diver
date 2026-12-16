@@ -297,5 +297,19 @@
   "import": {
     "fileFallback": "파일",
     "filesCount": "{{count}}개 파일/폴더"
+  },
+  "update": {
+    "available": "Diver {{version}} 이(가) 나왔습니다",
+    "install": "업데이트",
+    "later": "나중에",
+    "notes": "변경 사항",
+    "downloading": "다운로드 중 {{pct}}%",
+    "failed": "업데이트 실패: {{error}}",
+    "title": "업데이트",
+    "current": "현재 버전 {{version}}",
+    "check": "업데이트 확인",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다",
+    "newer": "{{version}} 이(가) 있습니다"
   }
 }

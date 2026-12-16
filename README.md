@@ -51,7 +51,7 @@ Built with Tauri 2, Rust and React. Windows 10 / 11 (x64).
 
 ## Install
 
-1. Download the latest `.msi` or `-setup.exe` from [Releases](https://github.com/khrtz/diver/releases/latest).
+1. Download the latest `-setup.exe` from [Releases](https://github.com/khrtz/diver/releases/latest).
 2. Run the installer and start **Diver**.
 3. Choose a folder for your library. Diver creates `images/` and `thumbs/` inside it.
 

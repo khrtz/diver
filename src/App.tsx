@@ -14,6 +14,7 @@ import StatusBar from "./components/layout/StatusBar";
 import QuickFilterBar from "./components/layout/QuickFilterBar";
 import ContextMenuRoot from "./components/common/ContextMenu";
 import ToastRoot from "./components/common/Toast";
+import UpdateBar from "./components/overlays/UpdateBar";
 import DialogRoot from "./components/common/Dialog";
 import SettingsDialog from "./components/dialogs/SettingsDialog";
 import UrlImportDialog from "./components/dialogs/UrlImportDialog";
@@ -304,6 +305,7 @@ export default function App() {
 
   return (
     <div ref={appRef} tabIndex={-1} className="relative flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg)] text-[var(--text)] outline-none">
+      <UpdateBar />
       <TopBar />
       <div className="relative flex min-h-0 flex-1">
         <ChromeShell />

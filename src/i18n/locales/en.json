@@ -297,5 +297,19 @@
   "import": {
     "fileFallback": "file",
     "filesCount": "{{count}} files / folders"
+  },
+  "update": {
+    "available": "Diver {{version}} is available",
+    "install": "Update",
+    "later": "Later",
+    "notes": "What's new",
+    "downloading": "Downloading {{pct}}%",
+    "failed": "Update failed: {{error}}",
+    "title": "Updates",
+    "current": "Version {{version}}",
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "latest": "Up to date",
+    "newer": "{{version}} is available"
   }
 }

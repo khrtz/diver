@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { openUrl as openExternal } from "@tauri-apps/plugin-opener";
+import { useUpdate } from "../../update";
 import { useTranslation } from "react-i18next";
 import { useStore } from "../../store";
 import { api } from "../../api";
@@ -632,6 +633,7 @@ function GeneralPane() {
           />
         </Row>
       </Card>
+      <UpdateCard />
     </>
   );
 }
@@ -687,6 +689,36 @@ function AccentPicker({
         className="h-6 w-7 cursor-pointer rounded border border-[var(--border)] bg-transparent"
       />
     </div>
+  );
+}
+
+function UpdateCard() {
+  const { t } = useTranslation();
+  const info = useUpdate((s) => s.info);
+  const check = useUpdate((s) => s.check);
+  const [checking, setChecking] = useState(false);
+  const onCheck = async () => {
+    setChecking(true);
+    await check();
+    setChecking(false);
+  };
+  return (
+    <Card title={t("update.title")}>
+      <Row
+        label={info ? t("update.current", { version: info.current }) : t("update.title")}
+        hint={
+          checking
+            ? t("update.checking")
+            : info
+              ? info.available
+                ? t("update.newer", { version: info.latest })
+                : t("update.latest")
+              : undefined
+        }
+      >
+        <SecondaryBtn onClick={() => void onCheck()}>{t("update.check")}</SecondaryBtn>
+      </Row>
+    </Card>
   );
 }
 

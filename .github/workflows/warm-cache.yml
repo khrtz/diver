@@ -1,0 +1,33 @@
+name: Warm build cache
+
+# Builds the app on main so the Rust build cache is saved under the default
+# branch. Caches saved by a tag run are only visible to that tag, so without
+# this every release compiled all dependencies from scratch.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src-tauri/**"
+      - "package-lock.json"
+  workflow_dispatch:
+
+concurrency:
+  group: warm-cache
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          shared-key: windows-release
+      - run: npm ci
+      - run: npx tauri build --no-bundle
