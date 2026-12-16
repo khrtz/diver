@@ -102,8 +102,8 @@ Pushing a tag such as `v0.1.0` runs [`.github/workflows/release.yml`](.github/wo
 | What | Where |
 |---|---|
 | Images and thumbnails | The library folder you chose: `images/`, `thumbs/` |
-| Database and settings | `%APPDATA%\com.imagebox.app\` |
-| AI models and ONNX Runtime | `%APPDATA%\com.imagebox.app\models\`, `runtime\` |
+| Database and settings | `%APPDATA%\com.khrtz.diver\` |
+| AI models and ONNX Runtime | `%APPDATA%\com.khrtz.diver\models\`, `runtime\` |
 
 Diver has no account and sends no usage data. It uses the network only when you import from a URL or download the AI models.
 

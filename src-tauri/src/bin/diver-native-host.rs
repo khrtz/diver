@@ -1,4 +1,4 @@
-use image_app_lib::extension_bridge::{handle_native_request, NativeEnvelope, NativeRequest};
+use diver_lib::extension_bridge::{handle_native_request, NativeEnvelope, NativeRequest};
 use serde::Serialize;
 use std::io::{self, Read, Write};
 use std::path::PathBuf;
@@ -56,6 +56,7 @@ fn locate_config_dir() -> anyhow::Result<PathBuf> {
         .map(PathBuf::from)
         .ok_or_else(|| anyhow::anyhow!("APPDATAが見つかりません"))?;
     let candidates = [
+        appdata.join("com.khrtz.diver"),
         appdata.join("com.imagebox.app"),
         appdata.join("Diver"),
         appdata.join("image-app"),

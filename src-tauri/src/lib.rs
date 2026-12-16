@@ -3,6 +3,7 @@ mod commands;
 mod db;
 pub mod extension_bridge;
 mod import;
+mod migrate;
 mod ml;
 mod models;
 mod phash;
@@ -16,6 +17,8 @@ use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let context = tauri::generate_context!();
+    migrate::from_old_identifier(&context.config().identifier);
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
@@ -126,6 +129,6 @@ pub fn run() {
             commands::cloud_info_for_path,
             commands::cloud_info_for_libraries,
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running tauri application");
 }

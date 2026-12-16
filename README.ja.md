@@ -102,8 +102,8 @@ npm run dev            # http://localhost:4321/diver/
 | もの | 場所 |
 |---|---|
 | 画像とサムネイル | 選んだライブラリフォルダの `images/`、`thumbs/` |
-| データベースと設定 | `%APPDATA%\com.imagebox.app\` |
-| AI モデルと ONNX Runtime | `%APPDATA%\com.imagebox.app\models\`、`runtime\` |
+| データベースと設定 | `%APPDATA%\com.khrtz.diver\` |
+| AI モデルと ONNX Runtime | `%APPDATA%\com.khrtz.diver\models\`、`runtime\` |
 
 アカウントはなく、利用状況も送りません。ネットワークを使うのは、URL から取り込むときと AI モデルをダウンロードするときだけです。
 
