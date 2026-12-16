@@ -178,7 +178,9 @@
     "clipboardAutoXLabel": "X (Twitter) 推文",
     "clipboardAutoXHint": "例如 x.com/.../status/12345",
     "clipboardAutoImageLabel": "图片 / 视频直链 URL",
-    "clipboardAutoImageHint": "例如 ...example.com/foo.jpg"
+    "clipboardAutoImageHint": "例如 ...example.com/foo.jpg",
+    "downloading": "正在下载 {{pct}}%",
+    "downloadFailed": "下载失败：{{error}}"
   },
   "onboarding": {
     "title": "选择图片的存储位置",

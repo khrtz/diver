@@ -284,7 +284,14 @@ pub(crate) async fn download_to(
         on_progress(label, 1, Some(1));
         return Ok(());
     }
-    let resp = http.get(url).send().await?.error_for_status()?;
+    // The shared client stops any request after 60 s. That cut model files of
+    // several hundred MB short on slower connections, so lift it here.
+    let resp = http
+        .get(url)
+        .timeout(std::time::Duration::from_secs(6 * 60 * 60))
+        .send()
+        .await?
+        .error_for_status()?;
     let total = resp.content_length();
     let mut downloaded: u64 = 0;
     let mut stream = resp.bytes_stream();

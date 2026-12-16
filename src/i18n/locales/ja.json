@@ -178,7 +178,9 @@
     "clipboardAutoXLabel": "X (Twitter) のツイート",
     "clipboardAutoXHint": "例: x.com/.../status/12345",
     "clipboardAutoImageLabel": "直リンの画像/動画 URL",
-    "clipboardAutoImageHint": "例: ...example.com/foo.jpg"
+    "clipboardAutoImageHint": "例: ...example.com/foo.jpg",
+    "downloading": "ダウンロード中 {{pct}}%",
+    "downloadFailed": "ダウンロードに失敗しました: {{error}}"
   },
   "onboarding": {
     "title": "画像を保存する場所を選択",

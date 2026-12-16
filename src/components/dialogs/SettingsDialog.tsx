@@ -1218,6 +1218,8 @@ function AiPane({ onClose }: { onClose: () => void }) {
   const refreshItems = useStore((s) => s.refreshItems);
   const [aiStatus, setAiStatus] = useState<AiTaggerStatus | null>(null);
   const [clipStatus, setClipStatus] = useState<ClipStatus | null>(null);
+  const [aiSid, setAiSid] = useState<string | null>(null);
+  const [clipSid, setClipSid] = useState<string | null>(null);
 
   useEffect(() => {
     void api.aiStatus().then(setAiStatus);
@@ -1226,6 +1228,7 @@ function AiPane({ onClose }: { onClose: () => void }) {
 
   const onDownloadAi = async () => {
     const sid = newSessionId();
+    setAiSid(sid);
     useActivity.getState().start(sid, t("settings.aiDownloadLabel"));
     try {
       await api.aiDownloadModel(sid);
@@ -1242,6 +1245,7 @@ function AiPane({ onClose }: { onClose: () => void }) {
   };
   const onDownloadClip = async () => {
     const sid = newSessionId();
+    setClipSid(sid);
     useActivity.getState().start(sid, t("settings.clipDownloadLabel"));
     try {
       await api.clipDownloadModels(sid);
@@ -1296,9 +1300,9 @@ function AiPane({ onClose }: { onClose: () => void }) {
         )}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {!aiStatus?.installed && (
-            <PrimaryBtn onClick={onDownloadAi}>
+            <DownloadButton sid={aiSid} onClick={onDownloadAi}>
               <DownloadIcon size={12} /> {t("settings.aiDownloadModel")}
-            </PrimaryBtn>
+            </DownloadButton>
           )}
           {aiStatus?.installed && (
             <PrimaryBtn onClick={onTagAll}>
@@ -1340,9 +1344,9 @@ function AiPane({ onClose }: { onClose: () => void }) {
         )}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {!clipStatus?.installed && (
-            <PrimaryBtn onClick={onDownloadClip}>
+            <DownloadButton sid={clipSid} onClick={onDownloadClip}>
               <DownloadIcon size={12} /> {t("settings.clipDownload")}
-            </PrimaryBtn>
+            </DownloadButton>
           )}
           {clipStatus?.installed && (
             <>
@@ -1357,6 +1361,44 @@ function AiPane({ onClose }: { onClose: () => void }) {
         </div>
       </Card>
     </>
+  );
+}
+
+/** Download button that shows the running download's progress and error
+ *  in place, instead of only in the status bar behind this dialog. */
+function DownloadButton({
+  sid,
+  onClick,
+  children,
+}: {
+  sid: string | null;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  const sess = useActivity((s) => (sid ? s.sessions[sid] : undefined));
+  if (sess?.status === "running") {
+    const pct =
+      sess.total && sess.total > 0 ? Math.min(100, Math.floor((sess.current / sess.total) * 100)) : null;
+    const file = sess.logs[sess.logs.length - 1];
+    return (
+      <div className="flex items-center gap-2 text-[11.5px] font-bold">
+        <span className="inline-flex items-center gap-1.5 bg-[var(--accent)] px-3 py-1.5 text-white">
+          {t("settings.downloading", { pct: pct ?? 0 })}
+        </span>
+        {file && <span className="truncate text-[10.5px] font-normal text-[var(--text-dim)]">{file.message}</span>}
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-1">
+      <PrimaryBtn onClick={onClick}>{children}</PrimaryBtn>
+      {sess?.status === "error" && (
+        <span className="text-[10.5px] text-red-400">
+          {t("settings.downloadFailed", { error: sess.error ?? "" })}
+        </span>
+      )}
+    </div>
   );
 }
 

@@ -178,7 +178,9 @@
     "clipboardAutoXLabel": "X (Twitter) 트윗",
     "clipboardAutoXHint": "예: x.com/.../status/12345",
     "clipboardAutoImageLabel": "이미지/동영상 직링크 URL",
-    "clipboardAutoImageHint": "예: ...example.com/foo.jpg"
+    "clipboardAutoImageHint": "예: ...example.com/foo.jpg",
+    "downloading": "다운로드 중 {{pct}}%",
+    "downloadFailed": "다운로드 실패: {{error}}"
   },
   "onboarding": {
     "title": "이미지 저장 위치 선택",

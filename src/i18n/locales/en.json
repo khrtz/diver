@@ -178,7 +178,9 @@
     "clipboardAutoXLabel": "X (Twitter) tweets",
     "clipboardAutoXHint": "e.g. x.com/.../status/12345",
     "clipboardAutoImageLabel": "Direct image / video URLs",
-    "clipboardAutoImageHint": "e.g. ...example.com/foo.jpg"
+    "clipboardAutoImageHint": "e.g. ...example.com/foo.jpg",
+    "downloading": "Downloading {{pct}}%",
+    "downloadFailed": "Download failed: {{error}}"
   },
   "onboarding": {
     "title": "Choose where to store images",

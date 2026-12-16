@@ -1,6 +1,6 @@
 [package]
 name = "diver"
-version = "0.1.1"
+version = "0.1.2"
 description = "Diver: a local image library for creators"
 authors = ["khrtz"]
 license = "MIT"
