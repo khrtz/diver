@@ -2,7 +2,10 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capability for the main window",
-  "windows": ["main", "board-aot-*"],
+  "windows": [
+    "main",
+    "board-aot-*"
+  ],
   "permissions": [
     "core:default",
     "core:event:default",
@@ -17,32 +20,9 @@
     "core:image:default",
     "opener:default",
     "dialog:default",
-    "fs:default",
-    "fs:allow-read-file",
-    "fs:allow-read-dir",
-    "fs:allow-write-file",
-    "fs:allow-mkdir",
-    "fs:allow-remove",
-    "fs:allow-rename",
-    "fs:allow-exists",
-    "fs:allow-stat",
-    "http:default",
     "clipboard-manager:default",
     "clipboard-manager:allow-read-text",
     "clipboard-manager:allow-read-image",
-    "clipboard-manager:allow-write-text",
-    {
-      "identifier": "fs:scope",
-      "allow": [
-        { "path": "$APPDATA/**" },
-        { "path": "$APPCONFIG/**" },
-        { "path": "$APPLOCALDATA/**" },
-        { "path": "$HOME/**" },
-        { "path": "$DOCUMENT/**" },
-        { "path": "$DESKTOP/**" },
-        { "path": "$DOWNLOAD/**" },
-        { "path": "$PICTURE/**" }
-      ]
-    }
+    "clipboard-manager:allow-write-text"
   ]
 }

@@ -84,6 +84,27 @@ fn is_x(host: &str) -> bool {
     matches!(host, "x.com" | "twitter.com" | "www.x.com" | "www.twitter.com" | "mobile.twitter.com")
 }
 
+/// Largest image or video taken from the web. Bodies are held in memory,
+/// so an endless or huge response must not be read to the end.
+pub(crate) const MAX_REMOTE_BYTES: u64 = 500 * 1024 * 1024;
+
+pub(crate) async fn read_body_limited(resp: reqwest::Response) -> Result<Vec<u8>> {
+    if resp.content_length().map(|n| n > MAX_REMOTE_BYTES).unwrap_or(false) {
+        return Err(anyhow::anyhow!("file is larger than {} MB", MAX_REMOTE_BYTES / 1024 / 1024));
+    }
+    use futures_util::StreamExt;
+    let mut out = Vec::new();
+    let mut stream = resp.bytes_stream();
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk?;
+        if out.len() as u64 + chunk.len() as u64 > MAX_REMOTE_BYTES {
+            return Err(anyhow::anyhow!("file is larger than {} MB", MAX_REMOTE_BYTES / 1024 / 1024));
+        }
+        out.extend_from_slice(&chunk);
+    }
+    Ok(out)
+}
+
 fn looks_like_image_url(u: &Url) -> bool {
     let path = u.path().to_lowercase();
     [".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif", ".bmp", ".mp4", ".webm", ".mov"]
@@ -94,7 +115,7 @@ fn looks_like_image_url(u: &Url) -> bool {
 async fn fetch_direct(state: &AppState, u: &Url) -> Result<FetchedAsset> {
     let resp = state.http.get(u.as_str()).send().await?;
     let resp = resp.error_for_status()?;
-    let bytes = resp.bytes().await?.to_vec();
+    let bytes = read_body_limited(resp).await?;
     let filename = u
         .path_segments()
         .and_then(|mut s| s.next_back())
@@ -520,7 +541,7 @@ async fn fetch_pixiv(state: &AppState, rep: &Reporter, u: &Url) -> Result<Vec<Fe
             .send()
             .await?
             .error_for_status()?;
-        let bytes = resp.bytes().await?.to_vec();
+        let bytes = read_body_limited(resp).await?;
         let filename = u
             .path_segments()
             .and_then(|mut s| s.next_back())
@@ -596,7 +617,7 @@ async fn fetch_pixiv(state: &AppState, rep: &Reporter, u: &Url) -> Result<Vec<Fe
                     .send()
                     .await?
                     .error_for_status()?;
-                let bytes = resp.bytes().await?.to_vec();
+                let bytes = read_body_limited(resp).await?;
                 let filename = parsed
                     .path_segments()
                     .and_then(|mut s| s.next_back())

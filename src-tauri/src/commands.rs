@@ -47,12 +47,30 @@ pub fn list_libraries(state: State<AppStateArc>) -> Result<Vec<Library>, String>
 
 #[tauri::command]
 pub fn add_library(
+    app: AppHandle,
     state: State<AppStateArc>,
     name: String,
     path: String,
 ) -> Result<i64, String> {
     let p = PathBuf::from(&path);
-    state.add_library(&name, &p).map_err(err)
+    let id = state.add_library(&name, &p).map_err(err)?;
+    allow_asset_dir(&app, &p);
+    Ok(id)
+}
+
+/// The page can load files through the asset protocol only from the data
+/// folder and the library folders, not from anywhere on disk.
+pub fn allow_asset_dirs(app: &AppHandle, state: &AppState) {
+    allow_asset_dir(app, &state.config_dir);
+    for lib in state.libraries.read().iter() {
+        allow_asset_dir(app, std::path::Path::new(&lib.root_path));
+    }
+}
+
+fn allow_asset_dir(app: &AppHandle, dir: &std::path::Path) {
+    if let Err(e) = app.asset_protocol_scope().allow_directory(dir, true) {
+        eprintln!("asset scope: {:?}: {}", dir, e);
+    }
 }
 
 #[tauri::command]

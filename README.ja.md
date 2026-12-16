@@ -125,7 +125,6 @@ npm run dev            # http://localhost:4321/diver/
 src/                 React のフロントエンド
 src-tauri/           Rust のバックエンド（取り込み、DB、サムネイル、pHash、AI）
 extension/           ブラウザ拡張 Diver Saver
-native-host/         ネイティブメッセージングホストのひな形
 web/                 Web サイト（Astro、GitHub Pages）
 docs/screenshots/    README の画像
 ```

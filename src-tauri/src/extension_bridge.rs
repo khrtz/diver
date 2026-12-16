@@ -218,6 +218,77 @@ fn show_native_notification(dest_label: &str, deduped: bool, filename: Option<&s
     let _ = n.show();
 }
 
+/// GETs a URL from the web, following up to 5 redirects by hand so every hop
+/// can be checked. A page the user visits decides this URL, so addresses on
+/// this PC or the local network are refused: the host must not become a way
+/// to probe or fetch from them.
+async fn fetch_public(state: &AppState, mut url: url::Url) -> Result<reqwest::Response> {
+    let client = reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(std::time::Duration::from_secs(60))
+        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+        .build()?;
+    let _ = state;
+    for _ in 0..=5 {
+        ensure_public_host(&url).await?;
+        let resp = client.get(url.clone()).send().await.context("画像を取得できません")?;
+        if !resp.status().is_redirection() {
+            return Ok(resp);
+        }
+        let loc = resp
+            .headers()
+            .get(reqwest::header::LOCATION)
+            .and_then(|v| v.to_str().ok())
+            .ok_or_else(|| anyhow!("リダイレクト先がありません"))?;
+        url = url.join(loc).context("リダイレクト先を解析できません")?;
+        if !matches!(url.scheme(), "http" | "https") {
+            bail!("http/httpsの画像URLのみ保存できます");
+        }
+    }
+    bail!("リダイレクトが多すぎます")
+}
+
+async fn ensure_public_host(url: &url::Url) -> Result<()> {
+    let host = url.host_str().ok_or_else(|| anyhow!("ホストがありません"))?;
+    let port = url.port_or_known_default().unwrap_or(443);
+    let addrs = tokio::net::lookup_host((host.trim_matches(['[', ']']), port))
+        .await
+        .context("ホスト名を解決できません")?;
+    for a in addrs {
+        if !is_public_ip(a.ip()) {
+            bail!("ローカルネットワークのアドレスからは保存できません");
+        }
+    }
+    Ok(())
+}
+
+fn is_public_ip(ip: std::net::IpAddr) -> bool {
+    match ip {
+        std::net::IpAddr::V4(v4) => {
+            let o = v4.octets();
+            !(v4.is_loopback()
+                || v4.is_private()
+                || v4.is_link_local()
+                || v4.is_unspecified()
+                || v4.is_broadcast()
+                || v4.is_multicast()
+                || o[0] == 0
+                || (o[0] == 100 && (64..128).contains(&o[1])))
+        }
+        std::net::IpAddr::V6(v6) => {
+            if let Some(v4) = v6.to_ipv4_mapped() {
+                return is_public_ip(std::net::IpAddr::V4(v4));
+            }
+            let s = v6.segments();
+            !(v6.is_loopback()
+                || v6.is_unspecified()
+                || v6.is_multicast()
+                || (s[0] & 0xfe00) == 0xfc00
+                || (s[0] & 0xffc0) == 0xfe80)
+        }
+    }
+}
+
 async fn download_image(state: &AppState, url: &str) -> Result<Vec<u8>> {
     let parsed = url::Url::parse(url).context("画像URLを解析できません")?;
     match parsed.scheme() {
@@ -225,17 +296,13 @@ async fn download_image(state: &AppState, url: &str) -> Result<Vec<u8>> {
         _ => bail!("http/httpsの画像URLのみ保存できます"),
     }
 
-    let response = state
-        .http
-        .get(parsed)
-        .send()
-        .await
-        .context("画像を取得できません")?;
+    let response = fetch_public(state, parsed).await?;
     if !response.status().is_success() {
         bail!("画像の取得に失敗しました: HTTP {}", response.status());
     }
-    let bytes = response.bytes().await.context("画像データを読み込めません")?;
-    Ok(bytes.to_vec())
+    crate::url_import::read_body_limited(response)
+        .await
+        .context("画像データを読み込めません")
 }
 
 fn ensure_library_exists(state: &AppState, library_id: i64) -> Result<()> {

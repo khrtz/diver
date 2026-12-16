@@ -13,6 +13,11 @@ const MODEL_NAME: &str = "wd-vit-tagger-v3";
 
 /// `SmilingWolf/wd-vit-tagger-v3` revision pinned by clip-multilingual-ort.
 const TAGGER_REVISION: &str = "7f6b584d0bd3f55c4531f14ba3d4761b2bccdc0f";
+// SHA-256 of the files at the revisions and release pinned above.
+const TAGGER_MODEL_SHA256: &str = "35f23693620b668f4d53fd3c62bf65e40af739bc52c7eb0fbc49258b58d065b6";
+const TAGGER_TAGS_SHA256: &str = "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217";
+const ORT_ZIP_SHA256: &str = "5869e26bb25314375f2d5ef1877e3ea06b1543d6c710e6e4a1ec2f7177ab4b2c";
+const ORT_DLL_SHA256: &str = "cb2fa518b18356617f6f9f460c012501da2819ec7e5c1d80bd8f5de20492db0c";
 
 /// ONNX Runtime release that the `ort` version used by clip-multilingual-ort
 /// (2.0.0-rc.15) is built against. Older DLLs are not ABI compatible.
@@ -97,6 +102,7 @@ pub async fn download_model(
         &model_url("model.onnx"),
         &dir.join("model.onnx"),
         "model.onnx",
+        Some(TAGGER_MODEL_SHA256),
         &mut on_progress,
     )
     .await?;
@@ -105,6 +111,7 @@ pub async fn download_model(
         &model_url("selected_tags.csv"),
         &dir.join("selected_tags.csv"),
         "selected_tags.csv",
+        Some(TAGGER_TAGS_SHA256),
         &mut on_progress,
     )
     .await?;
@@ -130,7 +137,7 @@ pub async fn download_runtime(
     std::fs::create_dir_all(runtime_dir(config_dir))?;
     let zip_path = runtime_dir(config_dir).join("ort.zip");
     let _ = std::fs::remove_file(&zip_path);
-    download_to(http, &ort_runtime_url(), &zip_path, "onnxruntime.zip", on_progress).await?;
+    download_to(http, &ort_runtime_url(), &zip_path, "onnxruntime.zip", Some(ORT_ZIP_SHA256), on_progress).await?;
 
     on_progress("onnxruntime.zip 展開中", 0, None);
     let f = std::fs::File::open(&zip_path)?;
@@ -222,7 +229,27 @@ pub fn ensure_runtime(config_dir: &Path) -> Result<()> {
             dll
         ));
     }
+    // The DLL is loaded into this process, so check it is the file that came
+    // out of the verified release archive.
+    if !file_sha256_matches(&dll, ORT_DLL_SHA256) {
+        let _ = std::fs::remove_file(&dll);
+        return Err(anyhow!(
+            "ONNX Runtime {} at {:?} did not match its checksum and was removed. Download the model again.",
+            ORT_RUNTIME_VERSION,
+            dll
+        ));
+    }
     clip_multilingual_ort::runtime::init_from(&dll).map_err(|e| anyhow!("{}", e))
+}
+
+pub(crate) fn file_sha256_matches(path: &Path, want: &str) -> bool {
+    use sha2::Digest;
+    let Ok(mut f) = std::fs::File::open(path) else { return false };
+    let mut hasher = sha2::Sha256::new();
+    if std::io::copy(&mut f, &mut hasher).is_err() {
+        return false;
+    }
+    format!("{:x}", hasher.finalize()).eq_ignore_ascii_case(want)
 }
 
 #[cfg(target_os = "windows")]
@@ -273,11 +300,14 @@ fn dll_file_version(path: &Path) -> Option<(u16, u16, u16)> {
     }
 }
 
+/// Downloads `url` to `dest` through a `.part` file. With `sha256`, the file
+/// is hashed while it streams and is kept only if the hash matches.
 pub(crate) async fn download_to(
     http: &reqwest::Client,
     url: &str,
     dest: &Path,
     label: &str,
+    sha256: Option<&str>,
     on_progress: &mut impl FnMut(&str, u64, Option<u64>),
 ) -> Result<()> {
     if dest.exists() {
@@ -298,15 +328,25 @@ pub(crate) async fn download_to(
     use futures_util::StreamExt;
     let tmp = dest.with_extension("part");
     let mut out = std::fs::File::create(&tmp)?;
+    use sha2::Digest;
     use std::io::Write;
+    let mut hasher = sha2::Sha256::new();
     while let Some(chunk) = stream.next().await {
         let chunk = chunk?;
+        hasher.update(&chunk);
         out.write_all(&chunk)?;
         downloaded += chunk.len() as u64;
         on_progress(label, downloaded, total);
     }
     out.sync_all()?;
     drop(out);
+    if let Some(want) = sha256 {
+        let got = format!("{:x}", hasher.finalize());
+        if !got.eq_ignore_ascii_case(want) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(anyhow!("{}: SHA-256 mismatch (got {}, expected {})", label, got, want));
+        }
+    }
     std::fs::rename(&tmp, dest)?;
     Ok(())
 }

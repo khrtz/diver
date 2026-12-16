@@ -173,6 +173,7 @@ export function Overlay({
   /* ── window listeners ────────────────────────────────────── */
   useEffect(() => {
     const onUp = (event: MouseEvent) => {
+      if (!event.isTrusted) return;
       if (!draggedInRef.current) return;
       // Drag gesture is ending now.
       handleSetDragging(false);
@@ -181,6 +182,7 @@ export function Overlay({
       if (dest) void save(dest);
     };
     const onKey = (event: KeyboardEvent) => {
+      if (!event.isTrusted) return;
       if (savingRef.current) return;
       if (event.key === "Escape") {
         event.preventDefault();

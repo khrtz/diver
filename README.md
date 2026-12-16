@@ -125,7 +125,6 @@ Models are downloaded on demand from their original sources and are not part of 
 src/                 React front end
 src-tauri/           Rust back end: import, database, thumbnails, pHash, AI
 extension/           Diver Saver browser extension
-native-host/         Native messaging host manifest template
 web/                 Website (Astro, GitHub Pages)
 docs/screenshots/    Images used in this README
 ```

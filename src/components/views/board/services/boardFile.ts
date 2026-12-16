@@ -186,10 +186,16 @@ function blobToDataUrl(b: Blob): Promise<string> {
   });
 }
 
+// A board file comes from someone else. Only inline base64 images and
+// videos are read, and they are decoded here instead of passed to fetch(),
+// which would also load asset or web URLs written into the file.
 async function dataUrlToBytes(dataUrl: string): Promise<Uint8Array> {
-  const res = await fetch(dataUrl);
-  const buf = await res.arrayBuffer();
-  return new Uint8Array(buf);
+  const m = /^data:(image|video)\/[a-z0-9.+-]+;base64,([a-z0-9+/=\s]*)$/i.exec(dataUrl);
+  if (!m) throw new Error("unsupported board payload");
+  const bin = atob(m[2].replace(/\s+/g, ""));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
 
 function sanitizeFilename(s: string): string {

@@ -36,6 +36,8 @@ document.addEventListener("dragstart", onDragStart, true);
 document.addEventListener("dragend", onDragEnd, true);
 
 function onDragStart(event: DragEvent) {
+  // Events a page script dispatches itself must not start a save.
+  if (!event.isTrusted) return;
   const image = findImage(event.target);
   if (!image) return;
   const url = imageUrl(image);
@@ -74,7 +76,7 @@ function open(image: OverlayImage) {
   const root = document.createElement("div");
   root.id = "diver-save-overlay";
   document.documentElement.append(root);
-  const shadow = root.attachShadow({ mode: "open" });
+  const shadow = root.attachShadow({ mode: "closed" });
   const styleEl = document.createElement("style");
   styleEl.textContent = OVERLAY_CSS;
   shadow.append(styleEl);

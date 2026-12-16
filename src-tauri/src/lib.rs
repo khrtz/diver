@@ -23,8 +23,6 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_fs::init())
-        .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .setup(|app| {
             let config_dir = app
@@ -48,6 +46,7 @@ pub fn run() {
                     }
                 });
             }
+            commands::allow_asset_dirs(app.handle(), &state);
             app.manage(state);
             Ok(())
         })

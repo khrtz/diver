@@ -98,17 +98,34 @@ pub async fn download_models(
     let paths = clip_paths(config_dir);
     std::fs::create_dir_all(clip_dir(config_dir))?;
     let files = [
-        (vision_url("onnx/vision_model.onnx"), &paths.vision_model, "CLIP vision_model.onnx"),
-        (text_url("onnx/model.onnx"), &paths.text_model, "CLIP multilingual text_model.onnx"),
-        (text_url("tokenizer.json"), &paths.tokenizer, "tokenizer.json (multilingual)"),
+        (
+            vision_url("onnx/vision_model.onnx"),
+            &paths.vision_model,
+            "CLIP vision_model.onnx",
+            "fd6e1402a588279d1723c7534d4bcba5bc0b14b47dfab0e46f8c47b8270d7d40",
+        ),
+        (
+            text_url("onnx/model.onnx"),
+            &paths.text_model,
+            "CLIP multilingual text_model.onnx",
+            "ca09969eb6e0f36fb1622654d1b47ac2025f576794f48b249a50b78d4b70373f",
+        ),
+        (
+            text_url("tokenizer.json"),
+            &paths.tokenizer,
+            "tokenizer.json (multilingual)",
+            "5b4e1a8171c81dfd666ae40265b9530c6e0b3d53923fe8ac493dcc84229adf81",
+        ),
         (
             text_url("2_Dense/model.safetensors"),
             &paths.dense_weights,
             "dense projection (768→512)",
+            "d12568dc7300970a4d3dbb49068ad16cd89b99840b74b026f8e48071e9414f74",
         ),
     ];
-    for (url, dest, label) in files {
-        crate::ml::download_to(http, &url, dest, label, &mut on_progress).await?;
+    // SHA-256 of each file at the pinned revisions.
+    for (url, dest, label, sha) in files {
+        crate::ml::download_to(http, &url, dest, label, Some(sha), &mut on_progress).await?;
     }
     crate::ml::download_runtime(http, config_dir, &mut on_progress).await?;
     Ok(())

@@ -107,7 +107,21 @@ async fn run_install(app: &AppHandle) -> Result<()> {
         return Err(anyhow!("unexpected download URL"));
     }
     let name = url.rsplit('/').next().unwrap_or("Diver-setup.exe").to_string();
-    let dir = std::env::temp_dir().join("diver-update");
+    let digest = info
+        .asset_digest
+        .as_deref()
+        .and_then(|d| d.strip_prefix("sha256:"))
+        .map(str::to_string)
+        .ok_or_else(|| anyhow!("the release has no checksum for its installer"))?;
+    // A fresh folder per update, so nothing left behind can be swapped in.
+    let dir = std::env::temp_dir().join(format!(
+        "diver-update-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0)
+    ));
     std::fs::create_dir_all(&dir)?;
     let dest = dir.join(&name);
     std::fs::remove_file(&dest).ok();
@@ -116,7 +130,7 @@ async fn run_install(app: &AppHandle) -> Result<()> {
     let mut on_progress = |_: &str, done: u64, total: Option<u64>| {
         let _ = app.emit("update-progress", Progress { done, total });
     };
-    crate::ml::download_to(&http, &url, &dest, &name, &mut on_progress).await?;
+    crate::ml::download_to(&http, &url, &dest, &name, None, &mut on_progress).await?;
 
     let bytes = std::fs::read(&dest)?;
     if let Some(size) = info.asset_size {
@@ -125,12 +139,10 @@ async fn run_install(app: &AppHandle) -> Result<()> {
             return Err(anyhow!("size mismatch"));
         }
     }
-    if let Some(digest) = info.asset_digest.as_deref().and_then(|d| d.strip_prefix("sha256:")) {
-        let got = format!("{:x}", Sha256::digest(&bytes));
-        if !got.eq_ignore_ascii_case(digest) {
-            std::fs::remove_file(&dest).ok();
-            return Err(anyhow!("checksum mismatch"));
-        }
+    let got = format!("{:x}", Sha256::digest(&bytes));
+    if !got.eq_ignore_ascii_case(&digest) {
+        std::fs::remove_file(&dest).ok();
+        return Err(anyhow!("checksum mismatch"));
     }
 
     std::process::Command::new(&dest).spawn()?;
